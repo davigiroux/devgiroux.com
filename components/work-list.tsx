@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 
-const jobs = ['now', 'slate', 'coinbase', 'xteam', 'pagbank'] as const;
+export const jobs = ['now', 'slate', 'coinbase', 'xteam', 'pagbank'] as const;
 
 export function WorkList() {
   const t = useTranslations('work');

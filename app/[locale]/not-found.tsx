@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <>
       <PageTitle>404</PageTitle>
-      <div className="gutter flex flex-col items-center gap-4 py-16 text-center sm:py-24">
+      <div className="gutter flex flex-col items-start gap-4 pt-8 pb-24">
         <p className="max-w-[20em] text-[26px] leading-[1.3] font-medium tracking-[-0.015em]">
           {t('notFound')}
         </p>

@@ -1,59 +1,29 @@
 'use client';
 
-import { useLocale, useTranslations } from 'next-intl';
-import { getAlternateLocale, Locale } from '@/lib/i18n';
+import Image from 'next/image';
+import { useTranslations } from 'next-intl';
+import face from '@/public/images/davi-giroux-face.jpg';
+import { MainNav } from '@/components/layout/main-nav';
 import { Link, usePathname } from '@/lib/navigation';
-
-const navItems = [
-  { href: '/about', key: 'about' },
-  { href: '/projects', key: 'projects' },
-  { href: '/blog', key: 'blog' },
-] as const;
 
 export function Header() {
   const pathname = usePathname();
   const t = useTranslations('nav');
-  const otherLocale = getAlternateLocale(useLocale() as Locale);
-  const isHome = pathname === '/';
+
+  // The home page opens with its own, larger introduction.
+  if (pathname === '/') return null;
 
   return (
-    <header className="split">
-      <nav
-        aria-label={t('label')}
-        className="crossing gutter flex items-center gap-x-4 py-3 text-base font-semibold sm:gap-x-8 sm:py-6 sm:text-[17px]"
+    <header className="gutter flex items-center justify-between gap-4 pt-5 sm:pt-8">
+      <Link
+        href="/"
+        aria-label={`Davi Giroux, ${t('home')}`}
+        className="flex shrink-0 items-center gap-3 text-[20px] font-bold hover:underline"
       >
-        {!isHome && (
-          <Link
-            href="/"
-            aria-label={`Davi Giroux, ${t('home')}`}
-            className="flex min-h-11 items-center font-extrabold hover:underline"
-          >
-            <span className="sm:hidden">DG</span>
-            <span className="hidden sm:inline">Davi Giroux</span>
-          </Link>
-        )}
-        {navItems.map(({ href, key }) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={pathname === href ? 'page' : undefined}
-            className="flex min-h-11 items-center hover:underline aria-[current=page]:underline aria-[current=page]:decoration-2"
-          >
-            {t(key)}
-          </Link>
-        ))}
-        <Link
-          href={pathname}
-          locale={otherLocale}
-          lang={otherLocale}
-          className="ml-auto flex min-h-11 items-center hover:underline"
-        >
-          <span aria-hidden="true" className="sm:hidden">
-            {otherLocale === 'en' ? 'EN' : 'PT'}
-          </span>
-          <span className="sr-only sm:not-sr-only">{t('otherLanguage')}</span>
-        </Link>
-      </nav>
+        <Image src={face} alt="" priority sizes="56px" className="size-12 rounded-full sm:size-14" />
+        <span className="hidden sm:inline">Davi Giroux</span>
+      </Link>
+      <MainNav />
     </header>
   );
 }

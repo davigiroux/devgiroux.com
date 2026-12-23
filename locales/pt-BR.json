@@ -23,13 +23,10 @@
       "medium": "<p>Sou o Davi, <n>engenheiro de software.</n> Faço software, quase sempre sobre dinheiro<n>: no PagBank, em planos de aposentadoria na X-Team, em growth na Coinbase e agora em uma empresa de cripto. No meio disso, fiz ferramentas para a Riot Games. Depois do expediente, faço minhas próprias coisas. A última, o SafePool, foi ao ar e não deu certo.</n></p>",
       "long": "<p>Sou o Davi, engenheiro de software. Faço software, quase sempre sobre dinheiro.</p><p><n>Comecei a trabalhar em 2015.</n> A partir de 2018, fiz sistemas de saúde pública e de habitação popular na Netsolar e na Digix, depois software de contabilidade no Nibo, e trabalhei com marketplace e entregas no PagBank. <n>No caminho, terminei uma pós em UX Design.</n></p><p><n>Em 2021 consegui meu primeiro emprego internacional. Eu era muito inseguro com o meu inglês. A última conversa com o cliente correu bem mesmo assim.</n> Na X-Team, fiz um sistema de planos de aposentadoria e depois ferramentas internas para a Riot Games.</p><p>De 2024 a 2026 trabalhei com growth na Coinbase. <n>Meu trabalho era saber quais campanhas traziam gente, na web e no celular, e fazer as ferramentas que o marketing usava para rodar essas campanhas.</n> <n>Depois montei a atribuição e as métricas da Slate, uma startup.</n> Agora estou de volta ao mundo cripto.</p><p><n>Na minha família não se falava muito de dinheiro, então aprendi por conta própria.</n> Foi daí que veio o SafePool, <n>um app para poupar com os amigos. Foi ao ar, não deu certo e estou encerrando.</n></p><p><n>No resto do tempo, estou com minha esposa, nosso filho e o Frodo, o cachorro. Ou correndo. Ou vendo o Corinthians, de preferência em paz.</n></p>"
     },
-    "expression": "<i>Preto no branco</i>: sem rodeio. É assim que eu trabalho e é assim que eu escrevo.",
     "projects": {
       "safepool": "O SafePool foi meu app para poupar com os amigos. Foi ao ar, não deu certo e estou encerrando.",
-      "safenudge": "O <a>SafeNudge</a> é o programa na Solana que roda por baixo dele. Está na mainnet e o código é aberto.",
-      "all": "Todos os projetos"
-    },
-    "allPosts": "Todos os textos"
+      "safenudge": "O <a>SafeNudge</a> é o programa na Solana que roda por baixo dele. Está na mainnet e o código é aberto."
+    }
   },
   "work": {
     "title": "Trabalho",

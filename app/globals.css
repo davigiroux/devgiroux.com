@@ -6,7 +6,7 @@
   --color-muted: #4a4a4a;
   --color-line: #d4d4d4;
   --color-code: #f0f0f0;
-  --font-sans: var(--font-archivo), Arial, sans-serif;
+  --font-sans: var(--font-schibsted), Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
@@ -38,39 +38,21 @@
 }
 
 @layer components {
-  /* The page is cut down the middle: white on the left, black on the right.
-     Anything marked .crossing flips colour where it passes the line. */
-  .split {
-    isolation: isolate;
-    background: linear-gradient(90deg, #fff 50%, #000 50%);
-  }
-
-  .split-flipped {
-    isolation: isolate;
-    background: linear-gradient(90deg, #000 50%, #fff 50%);
-  }
-
-  .crossing {
-    color: #fff;
-    mix-blend-mode: difference;
-  }
-
   .gutter {
     padding-inline: max(5vw, 20px);
   }
 
   .display {
-    font-weight: 800;
-    font-stretch: 112%;
+    font-weight: 700;
     letter-spacing: -0.03em;
-    line-height: 1.05;
+    line-height: 1.08;
   }
 
-  /* Words added when the reader gives the bio more time. */
-  .added {
+  /* A black marker pen: the words that matter, white on black. */
+  .marker {
     background: #000;
     color: #fff;
-    padding: 0.04em 0.14em 0.08em;
+    padding: 0.02em 0.12em 0.06em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }

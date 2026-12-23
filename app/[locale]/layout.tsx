@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Archivo, Geist_Mono } from "next/font/google"
+import { Geist_Mono, Schibsted_Grotesk } from "next/font/google"
 import { Analytics } from "@vercel/analytics/react"
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
@@ -11,10 +11,9 @@ import { siteConfig } from "@/lib/config"
 import { locales, Locale } from "@/lib/i18n"
 import "../globals.css"
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
   subsets: ["latin"],
-  axes: ["wdth"],
 })
 
 const geistMono = Geist_Mono({
@@ -109,7 +108,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale}>
-      <body className={`${archivo.variable} ${geistMono.variable}`}>
+      <body className={`${schibsted.variable} ${geistMono.variable}`}>
         <NextIntlClientProvider messages={messages}>
           <Search>
             <div className="flex min-h-screen flex-col">

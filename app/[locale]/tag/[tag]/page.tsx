@@ -57,7 +57,7 @@ export default async function TagPage({ params }: TagPageProps) {
   return (
     <>
       <PageTitle>{decodedTag}</PageTitle>
-      <div className="gutter py-14 sm:py-20">
+      <div className="gutter pt-10 pb-16 sm:pt-14">
         <PostList posts={posts} />
         <Link
           href="/blog"

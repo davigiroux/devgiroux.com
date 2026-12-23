@@ -30,7 +30,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
   return (
     <>
       <PageTitle>{t('title')}</PageTitle>
-      <div className="gutter py-14 sm:py-20">
+      <div className="gutter pt-10 pb-16 sm:pt-14">
         <SearchButton />
         {posts.length > 0 ? <PostList posts={posts} /> : <p>{t('empty')}</p>}
       </div>

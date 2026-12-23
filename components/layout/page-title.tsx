@@ -1,15 +1,7 @@
-/** A page title set across the black and white line, as large as its length allows. */
 export function PageTitle({ children }: { children: string }) {
-  const size = Math.min(15, 150 / children.length);
-
   return (
-    <div className="split overflow-hidden">
-      <h1
-        className="display crossing pt-[2vw] pb-[4vw] text-center whitespace-nowrap"
-        style={{ fontSize: `${size}vw`, letterSpacing: '-0.045em' }}
-      >
-        {children}
-      </h1>
-    </div>
+    <h1 className="gutter pt-12 text-[clamp(40px,8.4vw,116px)] leading-[1.02] font-semibold tracking-[-0.04em] break-words sm:pt-16">
+      {children}
+    </h1>
   );
 }

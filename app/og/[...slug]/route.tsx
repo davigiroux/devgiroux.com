@@ -1,89 +1,43 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
+import { getTranslations } from 'next-intl/server';
 import { siteConfig } from '@/lib/config';
 import { defaultLocale, isValidLocale } from '@/lib/i18n';
 import { getPostBySlug } from '@/lib/posts';
 
-// Use Node.js runtime since we need fs access for posts and fonts
+// Use Node.js runtime since we need fs access for posts, the font and the photo
 export const runtime = 'nodejs';
 
 const width = 1200;
 const height = 630;
 
-/** One half of the card: a window onto the full-width layout, in that half's colours. */
-function Half({ side, children }: { side: 'left' | 'right'; children: React.ReactNode }) {
-  const isLeft = side === 'left';
-
+/** Marker-pen text. Each word carries its own black, so lines can wrap and still join up. */
+function Marked({ text }: { text: string }) {
   return (
     <div
       style={{
-        position: 'absolute',
-        top: 0,
-        left: isLeft ? 0 : width / 2,
-        width: width / 2,
-        height,
         display: 'flex',
-        overflow: 'hidden',
-        backgroundColor: isLeft ? '#fff' : '#000',
-        color: isLeft ? '#000' : '#fff',
+        flexWrap: 'wrap',
+        fontSize: text.length > 60 ? 78 : 92,
+        lineHeight: 1.16,
+        letterSpacing: -2.5,
+        color: '#fff',
       }}
     >
-      <div
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: isLeft ? 0 : -width / 2,
-          width,
-          height,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        {children}
-      </div>
-    </div>
-  );
-}
-
-function PostCard({ title }: { title: string }) {
-  return (
-    <div
-      style={{
-        width,
-        height,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        padding: '56px 70px 44px',
-      }}
-    >
-      <div
-        style={{
-          flex: 1,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          textAlign: 'center',
-          fontFamily: 'Archivo',
-          fontSize: title.length > 60 ? 74 : 88,
-          lineHeight: 1.06,
-          letterSpacing: -2.5,
-        }}
-      >
-        {title}
-      </div>
-      <div style={{ display: 'flex', fontSize: 30 }}>{siteConfig.name}</div>
-    </div>
-  );
-}
-
-function SiteCard() {
-  return (
-    <div style={{ display: 'flex', fontFamily: 'Archivo', fontSize: 188, letterSpacing: -8.5 }}>
-      {siteConfig.name}
+      {text.split(/\s+/).map((word, i) => (
+        <div
+          key={i}
+          style={{
+            display: 'flex',
+            marginBottom: 6,
+            padding: '0 0.13em 0.08em',
+            backgroundColor: '#000',
+          }}
+        >
+          {word}
+        </div>
+      ))}
     </div>
   );
 }
@@ -102,28 +56,44 @@ export async function GET(
   const [section, postSlug] = isValidLocale(slug[0]) ? slug.slice(1) : slug;
 
   const post = section === 'blog' && postSlug ? getPostBySlug(postSlug, locale) : null;
-  const card = post ? <PostCard title={post.frontmatter.title} /> : <SiteCard />;
+  const t = await getTranslations({ locale, namespace: 'home' });
+  const text = post
+    ? post.frontmatter.title
+    : t.markup('bio.short', { p: (chunks) => chunks });
 
-  const fonts = join(process.cwd(), 'assets/fonts');
-  const [extraBold, medium] = await Promise.all([
-    readFile(join(fonts, 'Archivo-ExtraBold.ttf')),
-    readFile(join(fonts, 'Archivo-Medium.ttf')),
+  const [font, face] = await Promise.all([
+    readFile(join(process.cwd(), 'assets/fonts/SchibstedGrotesk-SemiBold.ttf')),
+    readFile(join(process.cwd(), 'public/images/davi-giroux-face.jpg'), 'base64'),
   ]);
 
   return new ImageResponse(
     (
-      <div style={{ width, height, display: 'flex', fontFamily: 'Archivo Medium' }}>
-        <Half side="left">{card}</Half>
-        <Half side="right">{card}</Half>
+      <div
+        style={{
+          width,
+          height,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          padding: '56px 64px 52px',
+          backgroundColor: '#fff',
+          color: '#000',
+          fontFamily: 'Schibsted Grotesk',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 24, fontSize: 36 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+          <img
+            src={`data:image/jpeg;base64,${face}`}
+            width={104}
+            height={104}
+            style={{ borderRadius: 52 }}
+          />
+          {siteConfig.name}
+        </div>
+        <Marked text={text} />
       </div>
     ),
-    {
-      width,
-      height,
-      fonts: [
-        { name: 'Archivo', data: extraBold },
-        { name: 'Archivo Medium', data: medium },
-      ],
-    }
+    { width, height, fonts: [{ name: 'Schibsted Grotesk', data: font }] }
   );
 }
