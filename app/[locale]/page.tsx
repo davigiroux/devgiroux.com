@@ -26,8 +26,8 @@ export default async function HomePage({ params }: HomePageProps) {
   const link = 'underline decoration-2 hover:no-underline';
 
   return (
-    <div className="gutter flex flex-col gap-14 pt-7 pb-6 sm:gap-28 sm:pt-16 sm:pb-24">
-      <div className="flex flex-col gap-10 sm:gap-24">
+    <div className="gutter flex flex-col gap-14 pt-7 pb-6 sm:gap-20 sm:pt-10 sm:pb-24">
+      <div className="flex flex-col gap-10 sm:gap-16">
         <Intro />
       </div>
 
