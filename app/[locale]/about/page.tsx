@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import portrait from '@/public/images/davi-giroux.jpg';
+import { companyTags } from '@/components/company-links';
 import { PageTitle } from '@/components/layout/page-title';
 import { WorkList } from '@/components/work-list';
 import { Link } from '@/lib/navigation';
@@ -30,6 +31,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
       <div className="gutter grid items-start gap-x-20 gap-y-10 pt-8 sm:pt-20 md:grid-cols-[7fr_5fr]">
         <div className="max-w-[34em] space-y-[1.3em] text-[18px] leading-[1.6] sm:text-[21px] sm:leading-[1.65]">
           {t.rich('body', {
+            ...companyTags,
             p: (chunks) => <p>{chunks}</p>,
             projects: (chunks) => (
               <Link href="/projects" className="underline decoration-2 hover:no-underline">

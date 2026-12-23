@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
+import { companyTags } from '@/components/company-links';
+import { Ink } from '@/components/home/ink';
 import face from '@/public/images/davi-giroux-face.jpg';
 
 const lengths = ['short', 'medium', 'long'] as const;
@@ -49,11 +51,16 @@ export function Intro() {
           ))}
         </div>
       </div>
-      <div aria-live="polite" className={textStyles[length]}>
-        {t.rich(`bio.${length}`, {
-          p: (chunks) => <p>{chunks}</p>,
-          k: (chunks) => <mark className="marker">{chunks}</mark>,
-        })}
+      <div aria-live="polite">
+        <div key={length} className={textStyles[length]}>
+          <Ink>
+            {t.rich(`bio.${length}`, {
+              ...companyTags,
+              p: (chunks) => <p>{chunks}</p>,
+              k: (chunks) => <mark className="marker">{chunks}</mark>,
+            })}
+          </Ink>
+        </div>
       </div>
     </>
   );

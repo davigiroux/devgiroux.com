@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { CompanyName } from '@/components/company-links';
 import { Intro } from '@/components/home/intro';
 import { jobs } from '@/components/work-list';
 import { getLatestPosts } from '@/lib/posts';
@@ -35,7 +36,9 @@ export default async function HomePage({ params }: HomePageProps) {
         <ol className={`${text} space-y-3 sm:space-y-4`}>
           {jobs.map((job) => (
             <li key={job} className="grid grid-cols-[1fr_auto] gap-x-6 sm:grid-cols-[2fr_1fr]">
-              <span className="font-semibold">{tWork(`items.${job}.name`)}</span>
+              <span className="font-semibold">
+                <CompanyName id={job}>{tWork(`items.${job}.name`)}</CompanyName>
+              </span>
               <span className="text-muted max-sm:text-base max-sm:leading-[27px]">{tWork(`items.${job}.period`)}</span>
             </li>
           ))}
