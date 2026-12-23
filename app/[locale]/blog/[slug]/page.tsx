@@ -103,11 +103,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <>
-      <div className="gutter grid gap-x-[max(5vw,40px)] pt-16 pb-24 sm:pt-28 lg:grid-cols-[minmax(0,1fr)_240px]">
+      <div className="gutter grid gap-x-[max(5vw,40px)] pt-12 pb-16 sm:pt-28 lg:grid-cols-[minmax(0,1fr)_240px]">
         <div className="min-w-0 max-w-3xl">
           <ArticleHeader post={post} />
 
-          <article className="text-[19px] leading-[1.65]">{content}</article>
+          <article className="text-[18px] sm:text-[19px] leading-[1.65]">{content}</article>
 
           {faq && faq.length > 0 && (
             <section className="mt-14 border-t-2 pt-8 text-[19px] leading-[1.65]">

@@ -10,10 +10,10 @@ type Length = (typeof lengths)[number];
 
 const textStyles: Record<Length, string> = {
   short:
-    'max-w-[11em] text-[clamp(40px,7.6vw,128px)] leading-[1.06] font-semibold tracking-[-0.04em]',
+    'max-w-[11em] text-[clamp(46px,7.6vw,128px)] leading-[1.06] font-semibold tracking-[-0.04em]',
   medium:
-    'max-w-[22em] text-[clamp(25px,3.5vw,60px)] leading-[1.62] font-semibold tracking-[-0.025em]',
-  long: 'gap-x-20 text-[20px] leading-[1.7] md:columns-2 [&>p]:mb-[1.3em] [&>p:first-child]:text-[30px] [&>p:first-child]:leading-[1.25] [&>p:first-child]:font-semibold [&>p:first-child]:tracking-[-0.02em]',
+    'max-w-[22em] text-[27px] leading-[1.42] sm:text-[clamp(27px,3.5vw,60px)] sm:leading-[1.62] font-semibold tracking-[-0.025em]',
+  long: 'gap-x-20 text-[18px] leading-[1.65] sm:text-[20px] sm:leading-[1.7] md:columns-2 [&>p]:mb-[1.3em] [&>p:first-child]:text-[26px] sm:[&>p:first-child]:text-[30px] [&>p:first-child]:leading-[1.25] [&>p:first-child]:font-semibold [&>p:first-child]:tracking-[-0.02em]',
 };
 
 /** The bio is the page: the reader picks how much of it they have time for. */
@@ -23,17 +23,17 @@ export function Intro() {
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-10">
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-8 sm:gap-y-10">
         <div className="flex items-center gap-4">
-          <Image src={face} alt="" priority sizes="96px" className="size-24 rounded-full" />
+          <Image src={face} alt="" priority sizes="96px" className="size-18 rounded-full sm:size-24" />
           <h1 className="text-[22px] font-bold">Davi Giroux</h1>
         </div>
         <div
           role="group"
           aria-labelledby="how-long"
-          className="flex flex-wrap items-center gap-x-1.5 gap-y-3 sm:gap-x-2"
+          className="grid w-full grid-cols-3 items-center gap-x-2 gap-y-3 sm:flex sm:w-auto sm:flex-wrap"
         >
-          <p id="how-long" className="w-full text-muted md:mr-2 md:w-auto">
+          <p id="how-long" className="col-span-3 text-muted sm:w-full md:mr-2 md:w-auto">
             {t('howLong')}
           </p>
           {lengths.map((option) => (
@@ -42,7 +42,7 @@ export function Intro() {
               type="button"
               aria-pressed={option === length}
               onClick={() => setLength(option)}
-              className="min-h-12 rounded-full border-2 border-black px-2.5 text-[14px] font-semibold hover:underline aria-pressed:bg-black aria-pressed:text-white sm:px-5 sm:text-base"
+              className="min-h-12 rounded-full border-2 border-black px-1 text-[clamp(13px,3.8vw,15px)] font-semibold hover:underline aria-pressed:bg-black aria-pressed:text-white sm:px-5 sm:text-base"
             >
               {t(`lengths.${option}`)}
             </button>
@@ -53,7 +53,8 @@ export function Intro() {
         {/* The marker shows what this version adds to the shorter one */}
         {t.rich(`bio.${length}`, {
           p: (chunks) => <p>{chunks}</p>,
-          n: (chunks) => <mark className="marker">{chunks}</mark>,
+          n: (chunks) => <mark className="marker-added">{chunks}</mark>,
+          k: (chunks) => <span className="marker-key">{chunks}</span>,
         })}
       </div>
     </>

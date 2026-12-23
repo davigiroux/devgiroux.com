@@ -19,24 +19,24 @@ export default async function HomePage({ params }: HomePageProps) {
   const tWork = await getTranslations('work');
   const posts = getLatestPosts(3, locale as Locale);
 
-  const section = 'grid gap-x-12 gap-y-6 md:grid-cols-[3fr_9fr]';
+  const section = 'grid gap-x-12 gap-y-5 max-sm:border-t-2 max-sm:pt-6 sm:gap-y-6 md:grid-cols-[3fr_9fr]';
   const heading = 'text-[20px] font-bold';
-  const text = 'text-[20px] leading-[1.5] sm:text-[22px]';
+  const text = 'text-[18px] leading-[1.5] sm:text-[22px]';
   const link = 'underline decoration-2 hover:no-underline';
 
   return (
-    <div className="gutter flex flex-col gap-20 pt-10 pb-16 sm:gap-28 sm:pt-16 sm:pb-24">
-      <div className="flex flex-col gap-14 sm:gap-24">
+    <div className="gutter flex flex-col gap-14 pt-7 pb-6 sm:gap-28 sm:pt-16 sm:pb-24">
+      <div className="flex flex-col gap-10 sm:gap-24">
         <Intro />
       </div>
 
       <section className={section}>
         <h2 className={heading}>{tWork('title')}</h2>
-        <ol className={`${text} space-y-5 sm:space-y-4`}>
+        <ol className={`${text} space-y-3 sm:space-y-4`}>
           {jobs.map((job) => (
-            <li key={job} className="grid gap-x-6 sm:grid-cols-[2fr_1fr]">
+            <li key={job} className="grid grid-cols-[1fr_auto] gap-x-6 sm:grid-cols-[2fr_1fr]">
               <span className="font-semibold">{tWork(`items.${job}.name`)}</span>
-              <span className="text-muted">{tWork(`items.${job}.period`)}</span>
+              <span className="text-muted max-sm:text-base max-sm:leading-[27px]">{tWork(`items.${job}.period`)}</span>
             </li>
           ))}
         </ol>

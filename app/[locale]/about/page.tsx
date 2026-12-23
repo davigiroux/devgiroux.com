@@ -27,8 +27,8 @@ export default async function AboutPage({ params }: AboutPageProps) {
   return (
     <>
       <PageTitle>{t('title')}</PageTitle>
-      <div className="gutter grid items-start gap-x-20 gap-y-14 pt-12 sm:pt-20 md:grid-cols-[7fr_5fr]">
-        <div className="max-w-[34em] space-y-[1.3em] text-[21px] leading-[1.65]">
+      <div className="gutter grid items-start gap-x-20 gap-y-10 pt-8 sm:pt-20 md:grid-cols-[7fr_5fr]">
+        <div className="max-w-[34em] space-y-[1.3em] text-[18px] leading-[1.6] sm:text-[21px] sm:leading-[1.65]">
           {t.rich('body', {
             p: (chunks) => <p>{chunks}</p>,
             projects: (chunks) => (
@@ -42,7 +42,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
           src={portrait}
           alt="Davi Giroux"
           sizes="(min-width: 768px) 40vw, 100vw"
-          className="w-full"
+          className="w-full max-md:order-first max-md:aspect-[5/4] max-md:object-cover max-md:object-top"
         />
       </div>
       <WorkList />

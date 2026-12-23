@@ -12,7 +12,7 @@ export function PostList({ posts }: { posts: PostMeta[] }) {
       {posts.map(({ slug, frontmatter, readingTime, isFallback }) => (
         <li
           key={slug}
-          className="relative grid gap-x-10 gap-y-3 border-t-2 py-10 md:grid-cols-[2fr_9fr]"
+          className="relative grid gap-x-10 gap-y-3 border-t-2 py-7 sm:py-10 md:grid-cols-[2fr_9fr]"
         >
           <p className="font-semibold">
             <time dateTime={frontmatter.date}>{formatShortDate(frontmatter.date, locale)}</time>
