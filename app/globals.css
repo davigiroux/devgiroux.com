@@ -39,7 +39,11 @@
 
 @layer components {
   .gutter {
-    padding-inline: max(5vw, 20px);
+    padding-inline: 20px;
+
+    @variant sm {
+      padding-inline: clamp(40px, 7.5vw, 160px);
+    }
   }
 
   .display {

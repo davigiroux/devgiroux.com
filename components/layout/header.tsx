@@ -14,7 +14,7 @@ export function Header() {
   if (pathname === '/') return null;
 
   return (
-    <header className="gutter flex items-center justify-between gap-4 pt-5 sm:pt-8">
+    <header className="gutter flex items-center justify-between gap-4 pt-6 sm:pt-12">
       <Link
         href="/"
         aria-label={`Davi Giroux, ${t('home')}`}

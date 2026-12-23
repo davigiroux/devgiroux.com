@@ -6,11 +6,11 @@ export function WorkList() {
   const t = useTranslations('work');
 
   return (
-    <section className="gutter py-20 sm:py-24">
-      <h2 className="display mb-8 text-[40px]">{t('title')}</h2>
+    <section className="gutter py-24 sm:py-32">
+      <h2 className="display mb-12 text-[40px]">{t('title')}</h2>
       <ol className="border-b-2">
         {jobs.map((job) => (
-          <li key={job} className="grid gap-x-10 gap-y-1 border-t-2 py-6 md:grid-cols-[2fr_4fr_5fr]">
+          <li key={job} className="grid gap-x-10 gap-y-2 border-t-2 py-9 md:grid-cols-[2fr_4fr_5fr]">
             <p className="font-semibold">{t(`items.${job}.period`)}</p>
             <h3 className="text-[28px] leading-[1.15] font-bold tracking-[-0.02em]">
               {t(`items.${job}.name`)}

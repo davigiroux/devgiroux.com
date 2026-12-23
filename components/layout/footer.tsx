@@ -21,7 +21,7 @@ export function Footer() {
   const social = 'flex min-h-11 items-center hover:underline';
 
   return (
-    <footer className="gutter flex flex-wrap items-center justify-between gap-x-10 gap-y-2 pt-6 pb-8">
+    <footer className="gutter flex flex-wrap items-center justify-between gap-x-10 gap-y-4 pt-10 pb-10 sm:pt-16 sm:pb-14">
       {isHome && <MainNav />}
       <a
         href={siteConfig.links.linkedin}

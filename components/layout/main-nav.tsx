@@ -20,7 +20,7 @@ export function MainNav() {
     'px-[0.12em] pb-[0.06em] underline decoration-2 group-hover:bg-black group-hover:text-white group-hover:no-underline group-aria-[current=page]:bg-black group-aria-[current=page]:text-white group-aria-[current=page]:no-underline';
 
   return (
-    <nav aria-label={t('label')} className="-mx-[0.12em] flex flex-wrap gap-x-4 font-semibold sm:gap-x-6">
+    <nav aria-label={t('label')} className="-mx-[0.12em] flex flex-wrap gap-x-3 text-base font-semibold md:gap-x-6 md:text-[18px]">
       {navItems.map(({ href, key }) => (
         <Link
           key={href}

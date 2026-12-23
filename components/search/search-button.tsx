@@ -12,7 +12,7 @@ export function SearchButton() {
     <button
       type="button"
       onClick={openSearch}
-      className="mb-8 flex min-h-12 items-center gap-2 rounded-full border-2 border-black px-5 font-semibold hover:bg-black hover:text-white"
+      className="mb-12 flex min-h-12 items-center gap-2 rounded-full border-2 border-black px-5 font-semibold hover:bg-black hover:text-white"
     >
       <Search aria-hidden="true" className="size-4" strokeWidth={3} />
       {t('title')}

@@ -27,8 +27,8 @@ export default async function AboutPage({ params }: AboutPageProps) {
   return (
     <>
       <PageTitle>{t('title')}</PageTitle>
-      <div className="gutter grid items-start gap-x-16 gap-y-10 pt-10 sm:pt-14 md:grid-cols-[7fr_5fr]">
-        <div className="max-w-[34em] space-y-[1.1em] text-[21px] leading-[1.55]">
+      <div className="gutter grid items-start gap-x-20 gap-y-14 pt-12 sm:pt-20 md:grid-cols-[7fr_5fr]">
+        <div className="max-w-[34em] space-y-[1.3em] text-[21px] leading-[1.65]">
           {t.rich('body', {
             p: (chunks) => <p>{chunks}</p>,
             projects: (chunks) => (
