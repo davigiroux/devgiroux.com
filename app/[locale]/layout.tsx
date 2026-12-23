@@ -1,32 +1,24 @@
 import type { Metadata } from "next"
-import { Lexend_Deca, Geist_Mono, Playfair_Display } from "next/font/google"
+import { Geist_Mono, Schibsted_Grotesk } from "next/font/google"
 import { Analytics } from "@vercel/analytics/react"
 import { NextIntlClientProvider } from 'next-intl'
-import { getMessages, setRequestLocale } from 'next-intl/server'
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import { ThemeProvider } from "@/components/layout/theme-provider"
 import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
 import { Search } from "@/components/search/search"
 import { siteConfig } from "@/lib/config"
-import { locales, Locale, getLocalizedPath } from "@/lib/i18n"
+import { locales, Locale } from "@/lib/i18n"
 import "../globals.css"
 
-const lexend = Lexend_Deca({
-  variable: "--font-lexend",
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
   subsets: ["latin"],
-  weight: ["300", "400", "600", "700"],
 })
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-})
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["700", "900"],
 })
 
 export function generateStaticParams() {
@@ -39,32 +31,38 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'meta' })
+  const title = t('title')
+  const description = t('description')
+  const image = { url: `/og/${locale}`, width: 1200, height: 630, alt: siteConfig.name }
 
   return {
     title: {
-      default: siteConfig.name,
+      default: title,
       template: `%s | ${siteConfig.name}`,
     },
-    description: siteConfig.description,
+    description,
     authors: [{ name: siteConfig.author.name }],
     creator: siteConfig.author.name,
     metadataBase: new URL(siteConfig.url),
     icons: {
       icon: '/icon.svg',
-      apple: '/icon.svg',
+      apple: '/apple-icon.png',
     },
     openGraph: {
       type: "website",
       locale: locale === 'pt-BR' ? 'pt_BR' : 'en_US',
       url: siteConfig.url,
-      title: siteConfig.name,
-      description: siteConfig.description,
+      title,
+      description,
       siteName: siteConfig.name,
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
-      title: siteConfig.name,
-      description: siteConfig.description,
+      title,
+      description,
+      images: [image],
       creator: siteConfig.author.twitter,
     },
     robots: {
@@ -109,25 +107,16 @@ export default async function LocaleLayout({
   const messages = await getMessages()
 
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <body
-        className={`${lexend.variable} ${geistMono.variable} ${playfair.variable} font-sans antialiased`}
-      >
+    <html lang={locale}>
+      <body className={`${schibsted.variable} ${geistMono.variable}`}>
         <NextIntlClientProvider messages={messages}>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="dark"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <Search>
-              <div className="flex min-h-screen flex-col">
-                <Header />
-                <main className="flex-1">{children}</main>
-                <Footer />
-              </div>
-            </Search>
-          </ThemeProvider>
+          <Search>
+            <div className="flex min-h-screen flex-col">
+              <Header />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </div>
+          </Search>
         </NextIntlClientProvider>
         <Analytics />
       </body>

@@ -59,29 +59,17 @@ export function TableOfContents({ selector = 'article' }: TableOfContentsProps) 
     return () => observer.disconnect();
   }, [headings]);
 
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    const element = document.getElementById(id);
-    if (element) {
-      const offsetTop = element.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({
-        top: offsetTop,
-        behavior: 'smooth',
-      });
-    }
-  };
-
   if (headings.length === 0) {
     return null;
   }
 
   return (
-    <nav className="sticky top-20 hidden lg:block">
-      <p className="mb-4 text-xs font-medium uppercase tracking-widest text-muted-foreground">
+    <nav aria-labelledby="on-this-page" className="sticky top-8 text-base">
+      <p id="on-this-page" className="mb-2 font-bold">
         {t('onThisPage')}
       </p>
 
-      <ul className="space-y-1">
+      <ul>
         {headings.map(({ id, text, level }) => (
           <li
             key={id}
@@ -89,12 +77,8 @@ export function TableOfContents({ selector = 'article' }: TableOfContentsProps) 
           >
             <a
               href={`#${id}`}
-              onClick={(e) => handleClick(e, id)}
-              className={`block py-1 text-[13px] transition-colors ${
-                activeId === id
-                  ? 'font-medium text-foreground border-l-2 border-primary pl-3 -ml-[2px]'
-                  : 'text-muted-foreground/70 hover:text-muted-foreground'
-              }`}
+              aria-current={activeId === id ? 'location' : undefined}
+              className="block py-1 leading-snug text-muted hover:underline aria-[current=location]:font-semibold aria-[current=location]:text-foreground"
             >
               {text}
             </a>

@@ -1,82 +1,49 @@
-'use client';
-
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
-import { formatDate, getLocalizedPath, Locale } from '@/lib/i18n';
+import { formatDate, Locale } from '@/lib/i18n';
 import { Link } from '@/lib/navigation';
+import type { Post } from '@/lib/posts';
 
-interface ArticleHeaderProps {
-  title: string;
-  date: string;
-  readingTime: string;
-  author?: string;
-  tags?: string[];
-  image?: string;
-  isFallback?: boolean;
-  availableLocales?: Locale[];
-}
-
-export function ArticleHeader({
-  title,
-  date,
-  readingTime,
-  author = 'Davi Giroux',
-  tags = [],
-  image,
-  isFallback = false,
-}: ArticleHeaderProps) {
+export function ArticleHeader({ post }: { post: Post }) {
   const locale = useLocale() as Locale;
-  const t = useTranslations('languageBadge');
-  const formattedDate = formatDate(date, locale);
+  const t = useTranslations('article');
+  const { title, date, tags, coverImage } = post.frontmatter;
 
   return (
     <header className="mb-12">
-      {/* Fallback notice — subtle italic */}
-      {isFallback && (
-        <p className="mb-6 text-sm italic text-muted-foreground">
-          {t('unavailable')} — Showing English version
-        </p>
-      )}
+      <h1 className="display mb-6 text-[clamp(36px,5.4vw,72px)] text-balance">{title}</h1>
 
-      {/* Title — display font */}
-      <h1 className="mb-6 font-display text-4xl font-bold leading-[1.1] text-foreground sm:text-5xl lg:text-6xl">
-        {title}
-      </h1>
-
-      {/* Metadata — plain text with en-dashes, no icons */}
-      <p className="text-sm font-light text-muted-foreground">
-        {author}
-        <span className="mx-2">&mdash;</span>
-        <time dateTime={date}>{formattedDate}</time>
-        <span className="mx-2">&mdash;</span>
-        {readingTime}
+      <p className="text-muted">
+        <time dateTime={date}>{formatDate(date, locale)}</time>
+        {', '}
+        {t('minRead', { minutes: parseInt(post.readingTime) })}
       </p>
 
-      {/* Tags — plain comma-separated text */}
       {tags.length > 0 && (
-        <p className="mt-4 text-xs uppercase tracking-wide text-muted-foreground">
-          {tags.map((tag, i) => (
-            <span key={tag}>
-              {i > 0 && ', '}
+        <ul className="mt-1 flex flex-wrap gap-x-4 text-muted">
+          {tags.map((tag) => (
+            <li key={tag}>
               <Link
-                href={getLocalizedPath(`/tag/${encodeURIComponent(tag)}`, locale)}
-                className="transition-colors hover:text-primary"
+                href={`/tag/${encodeURIComponent(tag)}`}
+                className="inline-flex min-h-8 items-center underline hover:text-foreground"
               >
                 {tag}
               </Link>
-            </span>
+            </li>
           ))}
-        </p>
+        </ul>
       )}
 
-      {/* Cover image */}
-      {image && (
-        <div className="relative mt-10 mb-12 aspect-video w-full overflow-hidden rounded-lg animate-image-enter">
+      {post.isFallback && <p className="mt-6 font-semibold">{t('onlyEnglish')}</p>}
+
+      {coverImage && (
+        <div className="relative mt-10 aspect-video w-full">
           <Image
-            src={image}
-            alt={title}
+            src={coverImage}
+            alt=""
             fill
             priority
+            sizes="(min-width: 1024px) 768px, 100vw"
             className="object-cover"
           />
         </div>

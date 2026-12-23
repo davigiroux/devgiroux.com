@@ -6,18 +6,26 @@ import { useTranslations } from 'next-intl';
 interface ShareButtonsProps {
   url: string;
   title: string;
-  description?: string;
 }
 
 export function ShareButtons({ url, title }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false);
   const t = useTranslations('share');
 
-  const shareUrls = {
-    twitter: `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`,
-    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
-    whatsapp: `https://wa.me/?text=${encodeURIComponent(`${title} - ${url}`)}`,
-  };
+  const links = [
+    {
+      label: 'LinkedIn',
+      href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
+    },
+    {
+      label: 'X',
+      href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`,
+    },
+    {
+      label: 'WhatsApp',
+      href: `https://wa.me/?text=${encodeURIComponent(`${title} - ${url}`)}`,
+    },
+  ];
 
   const handleCopyLink = async () => {
     try {
@@ -29,41 +37,19 @@ export function ShareButtons({ url, title }: ShareButtonsProps) {
     }
   };
 
-  const handleShare = (platform: 'twitter' | 'linkedin' | 'whatsapp') => {
-    window.open(shareUrls[platform], '_blank', 'noopener,noreferrer,width=600,height=400');
-  };
+  const itemClass = 'inline-flex min-h-11 items-center underline hover:decoration-2';
 
   return (
-    <p className="text-sm text-muted-foreground">
-      <span className="text-foreground">Share:</span>
-      {' '}
-      <button
-        onClick={() => handleShare('twitter')}
-        className="transition-colors hover:text-primary"
-      >
-        Twitter
+    <div className="mt-14 flex flex-wrap items-center gap-x-6 border-t-2 pt-4">
+      <span className="font-semibold">{t('label')}</span>
+      {links.map(({ label, href }) => (
+        <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={itemClass}>
+          {label}
+        </a>
+      ))}
+      <button type="button" onClick={handleCopyLink} className={itemClass}>
+        <span aria-live="polite">{copied ? t('copied') : t('copyLink')}</span>
       </button>
-      <span className="mx-1.5 text-muted-foreground/30 select-none">/</span>
-      <button
-        onClick={() => handleShare('linkedin')}
-        className="transition-colors hover:text-primary"
-      >
-        LinkedIn
-      </button>
-      <span className="mx-1.5 text-muted-foreground/30 select-none">/</span>
-      <button
-        onClick={() => handleShare('whatsapp')}
-        className="transition-colors hover:text-primary"
-      >
-        WhatsApp
-      </button>
-      <span className="mx-1.5 text-muted-foreground/30 select-none">/</span>
-      <button
-        onClick={handleCopyLink}
-        className={`transition-colors ${copied ? 'text-primary' : 'hover:text-primary'}`}
-      >
-        {copied ? t('copied') : t('copyLink')}
-      </button>
-    </p>
+    </div>
   );
 }

@@ -1,27 +1,24 @@
 import { useTranslations } from 'next-intl';
+import { PageTitle } from '@/components/layout/page-title';
 import { Link } from '@/lib/navigation';
 
 export default function NotFound() {
   const t = useTranslations('errors');
 
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
-      <h1 className="mb-4 font-display text-8xl font-bold text-foreground">404</h1>
-      <h2 className="mb-2 text-2xl font-semibold text-foreground">
-        {t('notFound')}
-      </h2>
-      <p className="mb-2 text-muted-foreground">
-        {t('notFoundDescription')}
-      </p>
-      <p className="mb-8 text-sm italic text-muted-foreground/60">
-        {t('notFoundHumor')}
-      </p>
-      <Link
-        href="/"
-        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-      >
-        &larr; {t('backHome')}
-      </Link>
-    </div>
+    <>
+      <PageTitle>404</PageTitle>
+      <div className="gutter flex flex-col items-start gap-4 pt-8 pb-24">
+        <p className="max-w-[20em] text-[26px] leading-[1.3] font-medium tracking-[-0.015em]">
+          {t('notFound')}
+        </p>
+        <Link
+          href="/"
+          className="inline-flex min-h-11 items-center font-semibold underline hover:no-underline"
+        >
+          {t('backHome')}
+        </Link>
+      </div>
+    </>
   );
 }
