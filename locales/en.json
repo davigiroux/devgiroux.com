@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Davi Giroux, software engineer",
-    "description": "Davi Giroux is a software engineer from Brazil. He builds software, mostly around money, and writes about it here."
+    "description": "Davi Giroux is a software engineer from Brazil. He builds software, mostly around growth and money, and writes about it here."
   },
   "nav": {
     "label": "Main",
@@ -19,9 +19,9 @@
       "long": "2 minutes"
     },
     "bio": {
-      "short": "<p>I’m Davi. I build software, mostly around money.</p>",
-      "medium": "<p>I’m Davi, a software engineer from Brazil. I build software, mostly around money: at <k>PagBank</k>, on retirement plans, on growth at <k>Coinbase</k>, and now at a <k>crypto company</k>. In between, I made tools for <k>Riot Games</k>. After hours I build things of my own. The latest, SafePool, <k>shipped and failed</k>.</p>",
-      "long": "<p>I’m Davi, a software engineer from Brazil. I build software, mostly around money.</p><p>I started working in <k>2015</k>. From 2018 I built public health and government housing systems at Netsolar and Digix, then accounting software at Nibo, then worked on marketplace and delivery at PagBank. I finished a postgraduate degree in <k>UX design</k> along the way.</p><p>In 2021 I got my <k>first international job</k>. I was very insecure about my English. The final client meeting went smoothly anyway. There I built a retirement plan system, then internal tools for Riot Games.</p><p>From 2024 to 2026 I was at Coinbase, on growth. I worked on knowing <k>which campaigns brought people in</k>, on web and mobile, and on the tools marketing used to run them. Then I set up attribution and tracking at <k>Slate</k>, a startup. Now I’m back in crypto.</p><p>Talking about money wasn’t really a thing in my family, so I <k>learned it on my own</k>. That’s where SafePool came from, an app for saving with friends. <k>It shipped, it failed</k>, and I’m winding it down.</p><p>The rest of the time I’m with my wife, our son and <k>Frodo, the dog</k>. Or out running. Or watching Corinthians, ideally in peace.</p>"
+      "short": "<p>I’m Davi. I build software, mostly around growth and money.</p>",
+      "medium": "<p>I’m Davi, a software engineer from Brazil, and I work on <k>growth</k>. At <k>Coinbase</k> I built the tools that showed which campaigns worked. At <k>Slate</k> I was the founding growth engineer and built the billing. At <k>Riot Games</k> I turned command line deploys into web tools. Now I’m back in crypto. After hours I made SafePool, which <k>shipped and failed</k>.</p>",
+      "long": "<p>I’m Davi, a software engineer from Brazil. I work on growth: how people find a product, sign up and start paying.</p><p>From 2024 to 2026 I was at <k>Coinbase</k>, the only engineer on a marketing infrastructure team. I built a platform that showed regional managers how their campaigns did in every market, the tracking that follows people from the website to the app, and an email builder that cut the time to make a campaign by 60%. My last project there was the app creators use to follow their payouts and referrals.</p><p>Then I was the <k>founding growth engineer</k> at Slate, a startup. I built self-serve billing on Stripe, the events behind the revenue numbers, and the referral tracking. Now I’m back in crypto.</p><p>Before that I was at <k>Riot Games</k>, where deploying a game meant using the command line. I turned that into web tools, and getting a non-technical person started went from days to hours.</p><p>Talking about money wasn’t really a thing in my family, so I <k>learned it on my own</k>. That’s where SafePool came from, an app for saving with friends. <k>It shipped, it failed</k>, and I’m winding it down. I still write Rust, and some of it is merged into the Solana Foundation’s open source tools.</p><p>The rest of the time I’m with my wife, our son and <k>Frodo, the dog</k>. Or out running. Or watching Corinthians, ideally in peace.</p>"
     },
     "projects": {
       "safepool": "SafePool was my app for saving money with friends. It shipped, it failed, and I’m winding it down.",
@@ -39,29 +39,29 @@
       "slate": {
         "period": "2026",
         "name": "Slate",
-        "description": "Growth engineering at a B2B startup. I set up its attribution, and its usage and referral tracking."
+        "description": "Founding growth engineer at a B2B startup. Self-serve billing on Stripe, revenue and usage events, attribution and referrals. TypeScript, Node, Angular, AWS."
       },
       "coinbase": {
         "period": "2024 to 2026",
         "name": "Coinbase",
-        "description": "Senior software engineer on growth. Attribution on web and mobile, campaign analytics, an email builder and AI tagging for ads. Go, React, React Native, Snowflake."
+        "description": "Senior software engineer on growth, the only one on a marketing infrastructure team. Campaign analytics, attribution on web and mobile, an email builder, AI tagging for ads and an app for creators. Go, React, Kafka, Snowflake."
       },
       "riot": {
-        "period": "2021 to 2024",
+        "period": "2022 to 2024",
         "name": "Riot Games",
-        "description": "Internal tools for deploying games and for the developer platform. Before Riot, a retirement plan system for companies."
+        "description": "Web tools for deploying games, in place of the command line. A component library that 100+ people across 5 teams used. React, Go."
       },
-      "pagbank": {
-        "period": "2018 to 2021",
-        "name": "PagBank, Nibo, Digix, Netsolar",
-        "description": "Marketplace and delivery at PagBank, accounting software at Nibo. Government housing and public health systems before that."
+      "earlier": {
+        "period": "2018 to 2022",
+        "name": "Earlier work",
+        "description": "A retirement plan system for companies, an offline app for merchants at PagBank, accounting software at Nibo. Government housing and public health systems at Digix and Netsolar."
       }
     }
   },
   "about": {
     "title": "About",
-    "description": "Who Davi Giroux is, where he has worked, and why most of what he builds is about money.",
-    "body": "<p>I’m a software engineer from Brazil. I started working in 2015, and for years my plan was a straight line: work for good companies, buy a nice house, and one day retire quietly and watch Corinthians games in peace.</p><p>In 2021 I got my first international job. I was very insecure about my English, and the final client meeting went smoothly anyway. There I built a retirement plan system for companies and then internal tools for Riot Games.</p><p>From 2024 to 2026 I was a senior software engineer at Coinbase, on growth. I worked on attribution, which is knowing which campaigns brought people in, and on the tools marketing used to run those campaigns. Then I did growth engineering at Slate, a B2B startup, and now I’m back in crypto.</p><p>Talking about money wasn’t really a thing in my family, so I had to learn it on my own. That’s why most of what I build after hours is about money too. The latest was <projects>SafePool</projects>, an app for saving with friends. It shipped, it failed, and I’m winding it down.</p><p>I also have a postgraduate degree in UX design, a wife, a son, a dog called Frodo and a running habit.</p>"
+    "description": "Who Davi Giroux is, where he has worked, and why what he builds after hours is mostly about money.",
+    "body": "<p>I’m a software engineer from Brazil. I started working in 2015, and for years my plan was a straight line: work for good companies, buy a nice house, and one day retire quietly and watch Corinthians games in peace.</p><p>In 2021 I got my first international job. I was very insecure about my English, and the final client meeting went smoothly anyway. There I built a retirement plan system for companies and then internal tools for Riot Games.</p><p>From 2024 to 2026 I was a senior software engineer at Coinbase, on growth. I was the only engineer on my team, and worked on attribution, which is knowing which campaigns brought people in, and on the tools marketing used to run those campaigns. Then I was the founding growth engineer at Slate, a B2B startup, where I built the billing. Now I’m back in crypto.</p><p>Talking about money wasn’t really a thing in my family, so I had to learn it on my own. That’s why most of what I build after hours is about money too. The latest was <projects>SafePool</projects>, an app for saving with friends. It shipped, it failed, and I’m winding it down.</p><p>I also have a postgraduate degree in UX design, a wife, a son, a dog called Frodo and a running habit.</p>"
   },
   "projects": {
     "title": "Projects",
