@@ -20,8 +20,8 @@
     },
     "bio": {
       "short": "<p>Sou o Davi. Faço software, quase sempre sobre dinheiro.</p>",
-      "medium": "<p>Sou o Davi, engenheiro de software. Faço software, quase sempre sobre dinheiro: no <k>PagBank</k>, em planos de aposentadoria na <k>X-Team</k>, em growth na <k>Coinbase</k> e agora em uma <k>empresa de cripto</k>. No meio disso, fiz ferramentas para a <k>Riot Games</k>. Depois do expediente, faço minhas próprias coisas. A última, o SafePool, <k>foi ao ar e não deu certo</k>.</p>",
-      "long": "<p>Sou o Davi, engenheiro de software. Faço software, quase sempre sobre dinheiro.</p><p>Comecei a trabalhar em <k>2015</k>. A partir de 2018, fiz sistemas de saúde pública e de habitação popular na Netsolar e na Digix, depois software de contabilidade no Nibo, e trabalhei com marketplace e entregas no PagBank. No caminho, terminei uma pós em <k>UX Design</k>.</p><p>Em 2021 consegui meu <k>primeiro emprego internacional</k>. Eu era muito inseguro com o meu inglês. A última conversa com o cliente correu bem mesmo assim. Na X-Team, fiz um sistema de planos de aposentadoria e depois ferramentas internas para a Riot Games.</p><p>De 2024 a 2026 trabalhei com growth na Coinbase. Meu trabalho era saber <k>quais campanhas traziam gente</k>, na web e no celular, e fazer as ferramentas que o marketing usava para rodar essas campanhas. Depois montei a atribuição e as métricas da <k>Slate</k>, uma startup. Agora estou de volta ao mundo cripto.</p><p>Na minha família não se falava muito de dinheiro, então <k>aprendi por conta própria</k>. Foi daí que veio o SafePool, um app para poupar com os amigos. <k>Foi ao ar, não deu certo</k> e estou encerrando.</p><p>No resto do tempo, estou com minha esposa, nosso filho e o <k>Frodo, o cachorro</k>. Ou correndo. Ou vendo o Corinthians, de preferência em paz.</p>"
+      "medium": "<p>Sou o Davi, engenheiro de software. Faço software, quase sempre sobre dinheiro: no <k>PagBank</k>, em planos de aposentadoria, em growth na <k>Coinbase</k> e agora em uma <k>empresa de cripto</k>. No meio disso, fiz ferramentas para a <k>Riot Games</k>. Depois do expediente, faço minhas próprias coisas. A última, o SafePool, <k>foi ao ar e não deu certo</k>.</p>",
+      "long": "<p>Sou o Davi, engenheiro de software. Faço software, quase sempre sobre dinheiro.</p><p>Comecei a trabalhar em <k>2015</k>. A partir de 2018, fiz sistemas de saúde pública e de habitação popular na Netsolar e na Digix, depois software de contabilidade no Nibo, e trabalhei com marketplace e entregas no PagBank. No caminho, terminei uma pós em <k>UX Design</k>.</p><p>Em 2021 consegui meu <k>primeiro emprego internacional</k>. Eu era muito inseguro com o meu inglês. A última conversa com o cliente correu bem mesmo assim. Lá, fiz um sistema de planos de aposentadoria e depois ferramentas internas para a Riot Games.</p><p>De 2024 a 2026 trabalhei com growth na Coinbase. Meu trabalho era saber <k>quais campanhas traziam gente</k>, na web e no celular, e fazer as ferramentas que o marketing usava para rodar essas campanhas. Depois montei a atribuição e as métricas da <k>Slate</k>, uma startup. Agora estou de volta ao mundo cripto.</p><p>Na minha família não se falava muito de dinheiro, então <k>aprendi por conta própria</k>. Foi daí que veio o SafePool, um app para poupar com os amigos. <k>Foi ao ar, não deu certo</k> e estou encerrando.</p><p>No resto do tempo, estou com minha esposa, nosso filho e o <k>Frodo, o cachorro</k>. Ou correndo. Ou vendo o Corinthians, de preferência em paz.</p>"
     },
     "projects": {
       "safepool": "O SafePool foi meu app para poupar com os amigos. Foi ao ar, não deu certo e estou encerrando.",
@@ -43,13 +43,13 @@
       },
       "coinbase": {
         "period": "2024 a 2026",
-        "name": "Coinbase, pela Kake",
+        "name": "Coinbase",
         "description": "Engenheiro de software sênior em growth. Atribuição na web e no celular, análise de campanhas, um editor de emails e classificação de anúncios com IA. Go, React, React Native, Snowflake."
       },
-      "xteam": {
+      "riot": {
         "period": "2021 a 2024",
-        "name": "Riot Games, pela X-Team",
-        "description": "Ferramentas internas para deploy de jogos e para a plataforma de desenvolvedores. Antes, um sistema de planos de aposentadoria para empresas."
+        "name": "Riot Games",
+        "description": "Ferramentas internas para deploy de jogos e para a plataforma de desenvolvedores. Antes da Riot, um sistema de planos de aposentadoria para empresas."
       },
       "pagbank": {
         "period": "2018 a 2021",
@@ -61,7 +61,7 @@
   "about": {
     "title": "Sobre",
     "description": "Quem é Davi Giroux, onde já trabalhou e por que quase tudo o que ele faz é sobre dinheiro.",
-    "body": "<p>Sou engenheiro de software. Comecei a trabalhar em 2015 e, por anos, meu plano foi uma linha reta: trabalhar em boas empresas, comprar uma casa legal e um dia me aposentar tranquilo, vendo o Corinthians em paz.</p><p>Em 2021 consegui meu primeiro emprego internacional. Eu era muito inseguro com o meu inglês, e a última conversa com o cliente correu bem mesmo assim. Era na X-Team, onde fiz um sistema de planos de aposentadoria para empresas e depois ferramentas internas para a Riot Games.</p><p>De 2024 a 2026 fui engenheiro de software sênior na Coinbase, em growth. Trabalhei com atribuição, que é saber quais campanhas trouxeram as pessoas, e com as ferramentas que o marketing usava para rodar essas campanhas. Depois trabalhei com growth na Slate, uma startup B2B, e agora estou de volta ao mundo cripto.</p><p>Na minha família não se falava muito de dinheiro, então tive que aprender por conta própria. Por isso, quase tudo o que faço depois do expediente também é sobre dinheiro. O último foi o <projects>SafePool</projects>, um app para poupar com os amigos. Foi ao ar, não deu certo e estou encerrando.</p><p>Também tenho uma pós em UX Design, uma esposa, um filho, um cachorro chamado Frodo e o hábito de correr.</p>"
+    "body": "<p>Sou engenheiro de software. Comecei a trabalhar em 2015 e, por anos, meu plano foi uma linha reta: trabalhar em boas empresas, comprar uma casa legal e um dia me aposentar tranquilo, vendo o Corinthians em paz.</p><p>Em 2021 consegui meu primeiro emprego internacional. Eu era muito inseguro com o meu inglês, e a última conversa com o cliente correu bem mesmo assim. Lá, fiz um sistema de planos de aposentadoria para empresas e depois ferramentas internas para a Riot Games.</p><p>De 2024 a 2026 fui engenheiro de software sênior na Coinbase, em growth. Trabalhei com atribuição, que é saber quais campanhas trouxeram as pessoas, e com as ferramentas que o marketing usava para rodar essas campanhas. Depois trabalhei com growth na Slate, uma startup B2B, e agora estou de volta ao mundo cripto.</p><p>Na minha família não se falava muito de dinheiro, então tive que aprender por conta própria. Por isso, quase tudo o que faço depois do expediente também é sobre dinheiro. O último foi o <projects>SafePool</projects>, um app para poupar com os amigos. Foi ao ar, não deu certo e estou encerrando.</p><p>Também tenho uma pós em UX Design, uma esposa, um filho, um cachorro chamado Frodo e o hábito de correr.</p>"
   },
   "projects": {
     "title": "Projetos",

@@ -20,8 +20,8 @@
     },
     "bio": {
       "short": "<p>I’m Davi. I build software, mostly around money.</p>",
-      "medium": "<p>I’m Davi, a software engineer from Brazil. I build software, mostly around money: at <k>PagBank</k>, on retirement plans at <k>X-Team</k>, on growth at <k>Coinbase</k>, and now at a <k>crypto company</k>. In between, I made tools for <k>Riot Games</k>. After hours I build things of my own. The latest, SafePool, <k>shipped and failed</k>.</p>",
-      "long": "<p>I’m Davi, a software engineer from Brazil. I build software, mostly around money.</p><p>I started working in <k>2015</k>. From 2018 I built public health and government housing systems at Netsolar and Digix, then accounting software at Nibo, then worked on marketplace and delivery at PagBank. I finished a postgraduate degree in <k>UX design</k> along the way.</p><p>In 2021 I got my <k>first international job</k>. I was very insecure about my English. The final client meeting went smoothly anyway. At X-Team I built a retirement plan system, then internal tools for Riot Games.</p><p>From 2024 to 2026 I was at Coinbase, on growth. I worked on knowing <k>which campaigns brought people in</k>, on web and mobile, and on the tools marketing used to run them. Then I set up attribution and tracking at <k>Slate</k>, a startup. Now I’m back in crypto.</p><p>Talking about money wasn’t really a thing in my family, so I <k>learned it on my own</k>. That’s where SafePool came from, an app for saving with friends. <k>It shipped, it failed</k>, and I’m winding it down.</p><p>The rest of the time I’m with my wife, our son and <k>Frodo, the dog</k>. Or out running. Or watching Corinthians, ideally in peace.</p>"
+      "medium": "<p>I’m Davi, a software engineer from Brazil. I build software, mostly around money: at <k>PagBank</k>, on retirement plans, on growth at <k>Coinbase</k>, and now at a <k>crypto company</k>. In between, I made tools for <k>Riot Games</k>. After hours I build things of my own. The latest, SafePool, <k>shipped and failed</k>.</p>",
+      "long": "<p>I’m Davi, a software engineer from Brazil. I build software, mostly around money.</p><p>I started working in <k>2015</k>. From 2018 I built public health and government housing systems at Netsolar and Digix, then accounting software at Nibo, then worked on marketplace and delivery at PagBank. I finished a postgraduate degree in <k>UX design</k> along the way.</p><p>In 2021 I got my <k>first international job</k>. I was very insecure about my English. The final client meeting went smoothly anyway. There I built a retirement plan system, then internal tools for Riot Games.</p><p>From 2024 to 2026 I was at Coinbase, on growth. I worked on knowing <k>which campaigns brought people in</k>, on web and mobile, and on the tools marketing used to run them. Then I set up attribution and tracking at <k>Slate</k>, a startup. Now I’m back in crypto.</p><p>Talking about money wasn’t really a thing in my family, so I <k>learned it on my own</k>. That’s where SafePool came from, an app for saving with friends. <k>It shipped, it failed</k>, and I’m winding it down.</p><p>The rest of the time I’m with my wife, our son and <k>Frodo, the dog</k>. Or out running. Or watching Corinthians, ideally in peace.</p>"
     },
     "projects": {
       "safepool": "SafePool was my app for saving money with friends. It shipped, it failed, and I’m winding it down.",
@@ -43,13 +43,13 @@
       },
       "coinbase": {
         "period": "2024 to 2026",
-        "name": "Coinbase, via Kake",
+        "name": "Coinbase",
         "description": "Senior software engineer on growth. Attribution on web and mobile, campaign analytics, an email builder and AI tagging for ads. Go, React, React Native, Snowflake."
       },
-      "xteam": {
+      "riot": {
         "period": "2021 to 2024",
-        "name": "Riot Games, via X-Team",
-        "description": "Internal tools for deploying games and for the developer platform. Before that, a retirement plan system for companies."
+        "name": "Riot Games",
+        "description": "Internal tools for deploying games and for the developer platform. Before Riot, a retirement plan system for companies."
       },
       "pagbank": {
         "period": "2018 to 2021",
@@ -61,7 +61,7 @@
   "about": {
     "title": "About",
     "description": "Who Davi Giroux is, where he has worked, and why most of what he builds is about money.",
-    "body": "<p>I’m a software engineer from Brazil. I started working in 2015, and for years my plan was a straight line: work for good companies, buy a nice house, and one day retire quietly and watch Corinthians games in peace.</p><p>In 2021 I got my first international job. I was very insecure about my English, and the final client meeting went smoothly anyway. That was X-Team, where I built a retirement plan system for companies and then internal tools for Riot Games.</p><p>From 2024 to 2026 I was a senior software engineer at Coinbase, on growth. I worked on attribution, which is knowing which campaigns brought people in, and on the tools marketing used to run those campaigns. Then I did growth engineering at Slate, a B2B startup, and now I’m back in crypto.</p><p>Talking about money wasn’t really a thing in my family, so I had to learn it on my own. That’s why most of what I build after hours is about money too. The latest was <projects>SafePool</projects>, an app for saving with friends. It shipped, it failed, and I’m winding it down.</p><p>I also have a postgraduate degree in UX design, a wife, a son, a dog called Frodo and a running habit.</p>"
+    "body": "<p>I’m a software engineer from Brazil. I started working in 2015, and for years my plan was a straight line: work for good companies, buy a nice house, and one day retire quietly and watch Corinthians games in peace.</p><p>In 2021 I got my first international job. I was very insecure about my English, and the final client meeting went smoothly anyway. There I built a retirement plan system for companies and then internal tools for Riot Games.</p><p>From 2024 to 2026 I was a senior software engineer at Coinbase, on growth. I worked on attribution, which is knowing which campaigns brought people in, and on the tools marketing used to run those campaigns. Then I did growth engineering at Slate, a B2B startup, and now I’m back in crypto.</p><p>Talking about money wasn’t really a thing in my family, so I had to learn it on my own. That’s why most of what I build after hours is about money too. The latest was <projects>SafePool</projects>, an app for saving with friends. It shipped, it failed, and I’m winding it down.</p><p>I also have a postgraduate degree in UX design, a wife, a son, a dog called Frodo and a running habit.</p>"
   },
   "projects": {
     "title": "Projects",
