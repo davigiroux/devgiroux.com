@@ -12,7 +12,7 @@ export async function GET() {
     id: siteConfig.url,
     link: siteConfig.url,
     language: 'en',
-    image: `${siteConfig.url}/logo.png`,
+    image: `${siteConfig.url}/apple-icon.png`,
     favicon: `${siteConfig.url}/favicon.ico`,
     copyright: `All rights reserved ${new Date().getFullYear()}, ${siteConfig.author.name}`,
     updated: posts[0] ? new Date(posts[0].frontmatter.date) : new Date(),

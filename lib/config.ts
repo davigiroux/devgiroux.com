@@ -1,14 +1,14 @@
 export const siteConfig = {
-  name: "DevGiroux.",
+  name: "Davi Giroux",
   url: "https://devgiroux.com",
   description:
-    "Personal blog by Davi Giroux sharing insights on web development, entrepreneurship, building products, finance, and personal growth. Documenting the journey from big company engineer to independent builder.",
+    "Davi Giroux is a software engineer from Brazil. He builds software, mostly around money, and writes about it here.",
   author: {
     name: "Davi Giroux",
     twitter: "@devgiroux",
     instagram: "@devgiroux",
     youtube: "@devgiroux",
-    github: "devgiroux",
+    github: "davigiroux",
   },
   links: {
     twitter: "https://twitter.com/devgiroux",

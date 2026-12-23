@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const { frontmatter } = post;
   const localizedPath = getLocalizedPath(`/blog/${slug}`, locale as Locale);
   const url = `${siteConfig.url}${localizedPath}`;
-  const ogImage = frontmatter.coverImage || `${siteConfig.url}/og/blog/${slug}`;
+  const ogImage = frontmatter.coverImage || `${siteConfig.url}/og/${locale}/blog/${slug}`;
 
   return {
     title: frontmatter.title,
@@ -93,80 +93,46 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   const { content } = await compileMDXContent({
-    source: post.content,
+    // Posts may repeat their title as a leading heading; the page header already shows it.
+    source: post.content.replace(/^\s*# .*\n/, ''),
   });
 
   const localizedPath = getLocalizedPath(`/blog/${slug}`, typedLocale);
   const url = `${siteConfig.url}${localizedPath}`;
+  const { title, faq } = post.frontmatter;
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="container mx-auto max-w-5xl px-4 py-12">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_220px]">
-          {/* Main Content */}
-          <div className="min-w-0 max-w-3xl">
-            <ArticleHeader
-              title={post.frontmatter.title}
-              date={post.frontmatter.date}
-              readingTime={post.readingTime}
-              tags={post.frontmatter.tags}
-              image={post.frontmatter.coverImage}
-              isFallback={post.isFallback}
-              availableLocales={post.availableLocales}
-            />
+    <>
+      <div className="gutter grid gap-x-[max(5vw,40px)] pt-12 pb-24 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_240px]">
+        <div className="min-w-0 max-w-3xl">
+          <ArticleHeader post={post} />
 
-            <article className="article-content max-w-none">
-              {content}
-            </article>
+          <article className="text-[19px] leading-[1.65]">{content}</article>
 
-            {post.frontmatter.faq && post.frontmatter.faq.length > 0 && (
-              <section className="article-content mt-12 max-w-none">
-                <h2>FAQ</h2>
-                {post.frontmatter.faq.map((item, idx) => (
-                  <div key={idx}>
-                    <h3>{item.question}</h3>
-                    <p>{item.answer}</p>
-                  </div>
-                ))}
-              </section>
-            )}
+          {faq && faq.length > 0 && (
+            <section className="mt-14 border-t-2 pt-8 text-[19px] leading-[1.65]">
+              <h2 className="display text-[32px]">FAQ</h2>
+              {faq.map((item) => (
+                <div key={item.question} className="mt-6">
+                  <h3 className="leading-snug font-bold">{item.question}</h3>
+                  <p className="mt-1">{item.answer}</p>
+                </div>
+              ))}
+            </section>
+          )}
 
-            {/* Three-dot section break */}
-            <div className="my-12 text-center text-2xl tracking-[1em] text-muted-foreground/40 select-none">
-              &middot;&middot;&middot;
-            </div>
-
-            <div className="pt-4">
-              <ShareButtons
-                url={url}
-                title={post.frontmatter.title}
-                description={post.frontmatter.description}
-              />
-            </div>
-
-            {siteConfig.giscus.repoId && siteConfig.giscus.categoryId && (
-              <GiscusComments
-                repo={siteConfig.giscus.repo}
-                repoId={siteConfig.giscus.repoId}
-                category={siteConfig.giscus.category}
-                categoryId={siteConfig.giscus.categoryId}
-                slug={slug}
-              />
-            )}
-          </div>
-
-          {/* Sidebar */}
-          <aside className="hidden lg:block">
-            <TableOfContents selector="article" />
-          </aside>
+          <ShareButtons url={url} title={title} />
+          <GiscusComments slug={slug} />
         </div>
+
+        <aside className="hidden lg:block">
+          <TableOfContents selector="article" />
+        </aside>
       </div>
 
       <JsonLd data={blogPostingSchema(post, url, locale)} />
-      {post.frontmatter.faq && post.frontmatter.faq.length > 0 && (
-        <JsonLd data={faqPageSchema(post.frontmatter.faq)} />
-      )}
-    </div>
+      {faq && faq.length > 0 && <JsonLd data={faqPageSchema(faq)} />}
+    </>
   );
 }
 
@@ -189,15 +155,11 @@ function blogPostingSchema(post: Post, url: string, locale: string) {
     '@type': 'BlogPosting',
     headline: post.frontmatter.title,
     description: post.frontmatter.description,
-    image: post.frontmatter.coverImage || `${siteConfig.url}/og-image.png`,
+    image: post.frontmatter.coverImage || `${siteConfig.url}/og/${locale}/blog/${post.slug}`,
     datePublished: post.frontmatter.date,
     inLanguage: locale,
     author: { '@type': 'Person', name: siteConfig.author.name },
-    publisher: {
-      '@type': 'Organization',
-      name: siteConfig.name,
-      logo: { '@type': 'ImageObject', url: `${siteConfig.url}/logo.png` },
-    },
+    publisher: { '@type': 'Person', name: siteConfig.author.name, url: siteConfig.url },
     keywords: post.frontmatter.tags.join(', '),
     url,
   };

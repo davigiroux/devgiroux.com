@@ -1,196 +1,125 @@
 {
+  "meta": {
+    "title": "Davi Giroux, engenheiro de software",
+    "description": "Davi Giroux é engenheiro de software. Faz software, quase sempre sobre dinheiro, e escreve sobre isso aqui."
+  },
   "nav": {
+    "label": "Principal",
     "home": "Início",
     "about": "Sobre",
-    "blog": "Blog",
-    "projects": "Projetos"
+    "projects": "Projetos",
+    "blog": "Textos",
+    "otherLanguage": "English"
   },
-  "hero": {
-    "title1": "Construindo, Aprendendo,",
-    "title2": "Compartilhando a Jornada",
-    "description": "De engenheiro em grandes empresas a construtor independente. Junte-se a mim enquanto exploro desenvolvimento web, empreendedorismo, finanças e crescimento pessoal construindo produtos e documentando a jornada.",
-    "readBlog": "Ler o blog"
-  },
-  "sections": {
-    "featuredArticles": "Artigos em Destaque",
-    "featuredDescription": "Posts selecionados que você não pode perder",
-    "latestArticles": "Artigos Recentes",
-    "latestDescription": "Novos insights e tutoriais",
-    "viewAll": "Ver todos",
-    "viewAllArticles": "Ver todos os artigos",
-    "exploreByTopic": "Explorar por Tópico",
-    "browseByCategory": "Navegar artigos por categoria"
-  },
-  "blog": {
-    "title": "Blog",
-    "description": "Artigos sobre desenvolvimento web, construção de produtos, empreendedorismo, finanças e crescimento pessoal.",
-    "articlesCount": "{count} artigos publicados",
-    "noPostsYet": "Nenhum post ainda",
-    "checkBackSoon": "Volte em breve para novos conteúdos!"
-  },
-  "article": {
-    "minRead": "{minutes} min de leitura",
-    "publishedOn": "Publicado em {date}",
-    "shareArticle": "Compartilhar artigo",
-    "comments": "Comentários",
-    "backToBlog": "Voltar ao Blog",
-    "tableOfContents": "Índice",
-    "onThisPage": "Nesta página"
-  },
-  "tag": {
-    "title": "Tag: {tag}",
-    "articlesTagged": "{count} artigos marcados com"
-  },
-  "search": {
-    "placeholder": "Buscar posts...",
-    "startTyping": "Comece a digitar para buscar posts...",
-    "navigationHint": "Use as setas para navegar, Enter para selecionar, Esc para fechar",
-    "noResults": "Nenhum post encontrado para \"{query}\"",
-    "tryDifferent": "Tente palavras-chave diferentes ou verifique a ortografia",
-    "results": "{count} resultados"
-  },
-  "language": {
-    "switch": "Trocar idioma",
-    "en": "English",
-    "ptBR": "Português (BR)"
-  },
-  "languageBadge": {
-    "en": "EN",
-    "ptBR": "PT-BR",
-    "unavailable": "Tradução indisponível"
-  },
-  "errors": {
-    "notFound": "Página não encontrada",
-    "notFoundDescription": "A página que você procura não existe.",
-    "notFoundHumor": "Parece que essa página se perdeu. Até o Frodo se perde às vezes.",
-    "backHome": "Voltar ao início"
-  },
-  "footer": {
-    "copyright": "Todos os direitos reservados",
-    "builtWith": "Feito com",
-    "tagline": "Construindo, aprendendo, compartilhando."
-  },
-  "share": {
-    "twitter": "Compartilhar no Twitter",
-    "linkedin": "Compartilhar no LinkedIn",
-    "copyLink": "Copiar link",
-    "copied": "Copiado!"
-  },
-  "projects": {
-    "pageTitle": "Projetos",
-    "pageDescription": "Projetos que estou construindo em público em EVM e Solana — apps onchain, ferramentas DeFi e infraestrutura para desenvolvedores.",
-    "hero": {
-      "label": "PROJETOS",
-      "title": "Projetos",
-      "tagline": "Construindo em público em EVM e Solana",
-      "description": "Uma lista corrente das coisas que estou lançando — apps onchain, experimentos em DeFi e ferramentas pra desenvolvedores. Alguns estão no ar, outros em testnets, todos são open source."
+  "home": {
+    "howLong": "Quanto tempo você tem?",
+    "lengths": {
+      "short": "5 segundos",
+      "medium": "30 segundos",
+      "long": "2 minutos"
     },
-    "list": {
-      "label": "O QUE ESTOU CONSTRUINDO"
+    "bio": {
+      "short": "<p>Sou o Davi. Faço software, quase sempre sobre dinheiro.</p>",
+      "medium": "<p>Sou o Davi, <n>engenheiro de software.</n> Faço software, quase sempre sobre dinheiro<n>: no PagBank, em planos de aposentadoria na X-Team e em growth na Coinbase. No meio disso, fiz ferramentas para a Riot Games. Depois do expediente, faço minhas próprias coisas. A última, o SafePool, foi ao ar e não deu certo.</n></p>",
+      "long": "<p>Sou o Davi, engenheiro de software. Faço software, quase sempre sobre dinheiro.</p><p><n>Comecei a trabalhar em 2015.</n> A partir de 2018, fiz sistemas de saúde pública e de habitação popular na Netsolar e na Digix, depois software de contabilidade no Nibo, e trabalhei com marketplace e entregas no PagBank. <n>No caminho, terminei uma pós em UX Design.</n></p><p><n>Em 2021 consegui meu primeiro emprego internacional. Eu era muito inseguro com o meu inglês. A última conversa com o cliente correu bem mesmo assim.</n> Na X-Team, fiz um sistema de planos de aposentadoria e depois ferramentas internas para a Riot Games.</p><p>De 2024 a 2026 trabalhei com growth na Coinbase. <n>Meu trabalho era saber quais campanhas traziam gente, na web e no celular, e fazer as ferramentas que o marketing usava para rodar essas campanhas.</n></p><p><n>Na minha família não se falava muito de dinheiro, então aprendi por conta própria.</n> Foi daí que veio o SafePool, <n>um app para poupar com os amigos. Foi ao ar, não deu certo e estou encerrando.</n></p><p><n>No resto do tempo, estou com minha esposa, nosso filho e o Frodo, o cachorro. Ou correndo. Ou vendo o Corinthians, de preferência em paz.</n></p>"
     },
-    "links": {
-      "code": "Código",
-      "visit": "Acessar",
-      "readPost": "Ler o post"
+    "expression": "<i>Preto no branco</i>: sem rodeio. É assim que eu trabalho e é assim que eu escrevo.",
+    "projects": {
+      "safepool": "O SafePool foi meu app para poupar com os amigos. Foi ao ar, não deu certo e estou encerrando.",
+      "safenudge": "O <a>SafeNudge</a> é o programa na Solana que roda por baixo dele. Está na mainnet e o código é aberto.",
+      "all": "Todos os projetos"
     },
+    "allPosts": "Todos os textos"
+  },
+  "work": {
+    "title": "Trabalho",
     "items": {
-      "safenudge": {
-        "description": "Protocolo de poupança em grupo na Solana. Amigos se comprometem a poupar juntos; o blockchain impõe depósitos, cronograma e penalidades. Inspirado nos MOAIs brasileiros.",
-        "status": "No ar na devnet"
+      "coinbase": {
+        "period": "2024 a 2026",
+        "name": "Coinbase, pela Kake",
+        "description": "Engenheiro de software sênior em growth. Atribuição na web e no celular, análise de campanhas, um editor de emails e classificação de anúncios com IA. Go, React, React Native, Snowflake."
       },
-      "basevault": {
-        "description": "Vault de yield DeFi na Base. Depósitos rendem via Aave v3. Construído com Solidity/Foundry, 100% de cobertura de testes, frontend com wagmi v2/viem v2.",
-        "status": "Deployado na Base Sepolia"
+      "xteam": {
+        "period": "2021 a 2024",
+        "name": "Riot Games, pela X-Team",
+        "description": "Ferramentas internas para deploy de jogos e para a plataforma de desenvolvedores. Antes, um sistema de planos de aposentadoria para empresas."
       },
-      "flagkit": {
-        "description": "Serviço de feature flags self-hostable. API em Go com cache Redis, dashboard em React/TypeScript, SDK TypeScript publicado no npm.",
-        "status": "npm"
-      },
-      "solescrow": {
-        "description": "Programa de escrow em Anchor na devnet da Solana. Projeto de aprendizado cobrindo PDAs, CPIs e transferências de SPL tokens.",
-        "status": "No ar na devnet"
+      "pagbank": {
+        "period": "2018 a 2021",
+        "name": "PagBank, Nibo, Digix, Netsolar",
+        "description": "Marketplace e entregas no PagBank, software de contabilidade no Nibo. Antes, sistemas de habitação popular e de saúde pública."
       }
     }
   },
   "about": {
-    "pageTitle": "Sobre",
-    "pageDescription": "Conheça Davi Giroux, construindo soluções com IA pra uma das maiores exchanges de criptomoedas enquanto busca empreendedorismo e compartilha a jornada.",
-    "hero": {
-      "greeting": "Olá, sou Davi Giroux",
-      "tagline": "Engenheiro, Criador, Empreendedor",
-      "currentStatus": "Atualmente construindo",
-      "description": "Depois de anos construindo software pra empresas como PagSeguro e Riot Games, agora trabalho em infraestrutura de marketing com IA pra uma das maiores exchanges de criptomoedas do mundo (top 3 globalmente). Quando não estou codando, você me encontra com minha família (minha esposa, nosso filho de 1 ano e nosso cachorro, Frodo) ou correndo. Sou apaixonado pelo melhor dos dois mundos: trabalhar numa empresa de ponta enquanto construo meus próprios produtos."
+    "title": "Sobre",
+    "description": "Quem é Davi Giroux, onde já trabalhou e por que quase tudo o que ele faz é sobre dinheiro.",
+    "body": "<p>Sou engenheiro de software. Comecei a trabalhar em 2015 e, por anos, meu plano foi uma linha reta: trabalhar em boas empresas, comprar uma casa legal e um dia me aposentar tranquilo, vendo o Corinthians em paz.</p><p>Em 2021 consegui meu primeiro emprego internacional. Eu era muito inseguro com o meu inglês, e a última conversa com o cliente correu bem mesmo assim. Era na X-Team, onde fiz um sistema de planos de aposentadoria para empresas e depois ferramentas internas para a Riot Games.</p><p>De 2024 a 2026 fui engenheiro de software sênior na Coinbase, em growth. Trabalhei com atribuição, que é saber quais campanhas trouxeram as pessoas, e com as ferramentas que o marketing usava para rodar essas campanhas.</p><p>Na minha família não se falava muito de dinheiro, então tive que aprender por conta própria. Por isso, quase tudo o que faço depois do expediente também é sobre dinheiro. O último foi o <projects>SafePool</projects>, um app para poupar com os amigos. Foi ao ar, não deu certo e estou encerrando.</p><p>Também tenho uma pós em UX Design, uma esposa, um filho, um cachorro chamado Frodo e o hábito de correr.</p>"
+  },
+  "projects": {
+    "title": "Projetos",
+    "description": "O que Davi Giroux fez depois do expediente: SafePool, SafeNudge, BaseVault, FlagKit e SolEscrow.",
+    "others": "Também fiz",
+    "code": "Código",
+    "readPost": "Como começou",
+    "safepool": {
+      "kind": "O app",
+      "description": "Um app para poupar com os amigos. Vocês combinam um valor e uma data, todo mundo deposita e todo mundo recebe de volta o que colocou.",
+      "status": "Foi ao ar, na mainnet, e não deu certo. Estou encerrando."
     },
-    "journey": {
-      "title": "Minha Jornada",
-      "description": "De engenharia corporativa a criação de produtos",
-      "timeline": {
-        "education": "Base (2019-2021)",
-        "bigCompany": "Construindo em Escala (2021-2024)",
-        "transition": "A Transição (2024)",
-        "current": "Foco Atual"
+    "safenudge": {
+      "kind": "O programa",
+      "description": "O programa na Solana em que o SafePool roda. Ele guarda os depósitos de cada grupo num cofre que ninguém controla e, no fim, devolve o dinheiro de cada um.",
+      "status": "Está na mainnet da Solana, escrito em Rust com Anchor, e o código é aberto."
+    },
+    "items": {
+      "basevault": {
+        "status": "Testnet Base Sepolia",
+        "description": "Um cofre que faz os depósitos renderem pelo Aave v3. Solidity e Foundry, com frontend em React."
       },
-      "content": {
-        "education": "Construí sistemas pra programas governamentais e saúde pública em empresas como Digix e Netsolar. Trabalhei no PagSeguro PagBank em marketplace e gestão de entregas, ganhando experiência full-stack com React, TypeScript e C#. Completei pós-graduação em UX Design nesse período.",
-        "bigCompany": "Na X-Team, trabalhei pra dois grandes clientes: primeiro construindo um sistema de gestão de planos de aposentadoria pra empresas, depois desenvolvendo ferramentas internas pra Riot Games (deployment de jogos e plataformas pra desenvolvedores). Trabalhei com Golang, React, TypeScript, Azure e AWS, sempre focado em criar plataformas amigáveis pra usuários não-técnicos.",
-        "transition": "Entrei numa das maiores exchanges de criptomoedas do mundo (top 3 globalmente) como Engenheiro de Software Sênior. Mudei o foco pra soluções com IA e infraestrutura de marketing, começando a buscar empreendedorismo junto com o trabalho full-time.",
-        "current": "Construindo plataformas de marketing com IA pra uma das maiores exchanges de criptomoedas do mundo, trabalhando com Golang, React, MongoDB, Snowflake e ferramentas de IA como Claude, GPT-4 e Gemini. Buscando empreendedorismo construindo meus próprios produtos enquanto trabalho full-time, e compartilhando tudo que aprendo por esse blog."
-      }
-    },
-    "mission": {
-      "title": "Missão & Visão",
-      "subtitle": "Por que estou fazendo isso",
-      "content": "Depois de trabalhar em empresas como PagSeguro, Riot Games (via X-Team) e agora uma das maiores exchanges de criptomoedas do mundo, aprendi muito sobre construir software em escala. Mas sou apaixonado por mais do que só trabalhar pros outros—quero construir meus próprios produtos também. Este blog é onde compartilho essa jornada: construindo soluções de marketing com IA pra uma exchange top 3, buscando empreendedorismo paralelamente, e tudo que aprendo sobre desenvolvimento, finanças e como equilibrar tudo isso sendo marido, pai e corredor.",
-      "values": {
-        "independence": {
-          "label": "Independência",
-          "description": "Construindo liberdade financeira através da criação de produtos valiosos"
-        },
-        "learning": {
-          "label": "Aprendizado",
-          "description": "Crescimento contínuo e compartilhamento de conhecimento com outros"
-        },
-        "growth": {
-          "label": "Crescimento",
-          "description": "Desenvolvendo habilidades tanto técnicas quanto de negócios"
-        }
-      }
-    },
-    "skills": {
-      "title": "Habilidades & Expertise",
-      "categories": {
-        "technical": "Técnicas",
-        "business": "Negócios & Produto",
-        "other": "Outras"
+      "flagkit": {
+        "status": "SDK no npm",
+        "description": "Feature flags para você mesmo hospedar. API em Go com Redis, painel em React e SDK em TypeScript."
       },
-      "items": {
-        "technical": [
-          "Desenvolvimento Web",
-          "React & Next.js",
-          "TypeScript",
-          "Golang",
-          "Node.js",
-          "MongoDB & Snowflake",
-          "Design de Sistemas",
-          "Otimização de Performance",
-          "Integração com IA (Claude, GPT-4, Gemini)",
-          "Apache Airflow & Superset"
-        ],
-        "business": [
-          "Desenvolvimento de Produtos",
-          "Empreendedorismo",
-          "Construindo em Público",
-          "Pesquisa de Usuário",
-          "Soluções com IA",
-          "Marketing de Performance"
-        ],
-        "other": [
-          "Finanças Pessoais",
-          "Estratégia de Investimento",
-          "Criação de Conteúdo",
-          "Escrita Técnica"
-        ]
+      "solescrow": {
+        "status": "Devnet da Solana",
+        "description": "Um programa de escrow em Anchor. Fiz para aprender como funcionam os programas da Solana."
       }
     }
+  },
+  "blog": {
+    "title": "Textos",
+    "description": "Textos de Davi Giroux sobre software, dinheiro e criar as próprias coisas.",
+    "empty": "Nenhum texto ainda."
+  },
+  "article": {
+    "minRead": "{minutes} min de leitura",
+    "comments": "Comentários",
+    "onThisPage": "Nesta página",
+    "allPosts": "Todos os textos",
+    "onlyEnglish": "Este texto só está disponível em inglês.",
+    "englishTag": "em inglês"
+  },
+  "tag": {
+    "title": "Textos sobre {tag}",
+    "description": "Textos de Davi Giroux sobre {tag}."
+  },
+  "search": {
+    "title": "Buscar textos",
+    "placeholder": "Buscar textos",
+    "close": "Fechar",
+    "noResults": "Nenhum texto encontrado para “{query}”."
+  },
+  "share": {
+    "label": "Compartilhar",
+    "copyLink": "Copiar link",
+    "copied": "Copiado"
+  },
+  "errors": {
+    "notFound": "Esta página não existe. Até o Frodo se perde às vezes.",
+    "backHome": "Ir para o início"
+  },
+  "footer": {
+    "contact": "Me dá um oi no LinkedIn"
   }
 }

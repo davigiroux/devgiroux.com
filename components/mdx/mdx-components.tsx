@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/lib/navigation";
 import { YouTubeEmbed } from "./youtube-embed";
 import { Callout } from "./callout";
 import { CodeBlock } from "./code-block";
@@ -9,28 +9,27 @@ function CustomLink({
   children,
   ...props
 }: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
-  const isExternal = href?.startsWith("http");
+  // Heading self-links arrive with their own class and stay unstyled.
+  const className = "underline hover:decoration-2";
 
-  if (isExternal) {
+  if (href?.startsWith("http")) {
     return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-primary hover:text-primary/80 underline decoration-primary/30 hover:decoration-primary/50 transition-colors"
-        {...props}
-      >
+      <a href={href} target="_blank" rel="noopener noreferrer" className={className} {...props}>
+        {children}
+      </a>
+    );
+  }
+
+  if (!href || href.startsWith("#")) {
+    return (
+      <a href={href} className={className} {...props}>
         {children}
       </a>
     );
   }
 
   return (
-    <Link
-      href={href || ""}
-      className="text-primary hover:text-primary/80 underline decoration-primary/30 hover:decoration-primary/50 transition-colors"
-      {...props}
-    >
+    <Link href={href} className={className} {...props}>
       {children}
     </Link>
   );
@@ -39,85 +38,23 @@ function CustomLink({
 function CustomImage({ src, alt }: { src?: string; alt?: string }) {
   if (!src) return null;
 
-  return (
-    <span className="block my-8">
-      <Image
-        src={src}
-        alt={alt || ""}
-        width={800}
-        height={400}
-        className="rounded-lg border border-border"
-      />
-    </span>
-  );
-}
-
-function InlineCode({ children, ...props }: React.HTMLAttributes<HTMLElement>) {
-  return (
-    <code
-      className="rounded bg-primary/10 px-2 py-1 text-base font-mono text-primary border border-primary/20"
-      {...props}
-    >
-      {children}
-    </code>
-  );
+  return <Image src={src} alt={alt || ""} width={800} height={400} className="my-8 h-auto w-full" />;
 }
 
 const headingStyles = {
-  1: "font-display text-4xl font-bold mt-16 mb-8 leading-tight",
-  2: "font-display text-3xl font-bold mt-14 mb-6 leading-tight",
-  3: "font-display text-2xl font-semibold mt-12 mb-5 leading-snug",
-  4: "font-display text-xl font-semibold mt-10 mb-4 leading-snug",
-  5: "font-display text-lg font-semibold mt-8 mb-3 leading-normal",
-  6: "font-display text-md font-semibold mt-6 mb-3 leading-normal",
+  1: "display mt-16 mb-6 text-[36px]",
+  2: "display mt-14 mb-5 text-[32px]",
+  3: "mt-11 mb-3 text-[24px] leading-tight font-bold tracking-[-0.02em]",
+  4: "mt-9 mb-2 font-bold",
+  5: "mt-8 mb-2 font-bold",
+  6: "mt-8 mb-2 font-bold",
 };
 
 const createHeading = (level: 1 | 2 | 3 | 4 | 5 | 6) => {
-  const HeadingComponent = ({
-    children,
-    ...props
-  }: React.HTMLAttributes<HTMLHeadingElement>) => {
-    const className = `${headingStyles[level]} text-foreground scroll-mt-20`;
-
-    switch (level) {
-      case 1:
-        return (
-          <h1 className={className} {...props}>
-            {children}
-          </h1>
-        );
-      case 2:
-        return (
-          <h2 className={className} {...props}>
-            {children}
-          </h2>
-        );
-      case 3:
-        return (
-          <h3 className={className} {...props}>
-            {children}
-          </h3>
-        );
-      case 4:
-        return (
-          <h4 className={className} {...props}>
-            {children}
-          </h4>
-        );
-      case 5:
-        return (
-          <h5 className={className} {...props}>
-            {children}
-          </h5>
-        );
-      case 6:
-        return (
-          <h6 className={className} {...props}>
-            {children}
-          </h6>
-        );
-    }
-  };
+  const Tag = `h${level}` as const;
+  const HeadingComponent = (props: React.HTMLAttributes<HTMLHeadingElement>) => (
+    <Tag className={`${headingStyles[level]} scroll-mt-8`} {...props} />
+  );
 
   HeadingComponent.displayName = `Heading${level}`;
   return HeadingComponent;
@@ -133,92 +70,47 @@ export const MDXComponents = {
   a: CustomLink,
   img: CustomImage,
   pre: CodeBlock,
-  code: InlineCode,
-  blockquote: ({
-    children,
-    ...props
-  }: React.BlockquoteHTMLAttributes<HTMLQuoteElement>) => (
+  code: (props: React.HTMLAttributes<HTMLElement>) => (
+    // Fenced blocks carry data-language and take their colours from the block.
+    <code
+      className={
+        "data-language" in props
+          ? "grid font-mono"
+          : "bg-code px-[0.3em] py-[0.1em] font-mono text-[0.88em]"
+      }
+      {...props}
+    />
+  ),
+  blockquote: (props: React.BlockquoteHTMLAttributes<HTMLQuoteElement>) => (
     <blockquote
-      className="border-l-4 border-primary pl-6 italic my-8 text-muted-foreground text-lg leading-relaxed"
+      className="my-9 text-[26px] leading-[1.35] font-medium tracking-[-0.015em]"
       {...props}
-    >
-      {children}
-    </blockquote>
+    />
   ),
-  ul: ({ children, ...props }: React.HTMLAttributes<HTMLUListElement>) => (
-    <ul
-      className="space-y-3 my-8 ml-6 text-foreground text-lg leading-relaxed list-disc"
-      {...props}
-    >
-      {children}
-    </ul>
+  ul: (props: React.HTMLAttributes<HTMLUListElement>) => (
+    <ul className="my-6 ml-6 list-disc space-y-2.5" {...props} />
   ),
-  ol: ({ children, ...props }: React.OlHTMLAttributes<HTMLOListElement>) => (
-    <ol
-      className="space-y-3 my-8 ml-6 text-foreground text-lg leading-relaxed list-decimal"
-      {...props}
-    >
-      {children}
-    </ol>
+  ol: (props: React.OlHTMLAttributes<HTMLOListElement>) => (
+    <ol className="my-6 ml-6 list-decimal space-y-2.5" {...props} />
   ),
-  li: ({ children, ...props }: React.LiHTMLAttributes<HTMLLIElement>) => (
-    <li className="pl-2" {...props}>
-      {children}
-    </li>
+  li: (props: React.LiHTMLAttributes<HTMLLIElement>) => <li className="pl-1" {...props} />,
+  p: (props: React.HTMLAttributes<HTMLParagraphElement>) => (
+    <p className="mb-6 text-pretty" {...props} />
   ),
-  p: ({ children, ...props }: React.HTMLAttributes<HTMLParagraphElement>) => (
-    <p className="font-sans mb-6 text-foreground text-lg leading-relaxed" {...props}>
-      {children}
-    </p>
+  hr: (props: React.HTMLAttributes<HTMLHRElement>) => (
+    <hr className="my-12 border-t-2" {...props} />
   ),
-  hr: ({ ...props }: React.HTMLAttributes<HTMLHRElement>) => (
-    <hr className="my-12 border-border" {...props} />
-  ),
-  table: ({
-    children,
-    ...props
-  }: React.TableHTMLAttributes<HTMLTableElement>) => (
-    <div className="my-6 overflow-x-auto">
-      <table
-        className="w-full border-collapse border border-border"
-        {...props}
-      >
-        {children}
-      </table>
+  table: (props: React.TableHTMLAttributes<HTMLTableElement>) => (
+    <div className="my-7 overflow-x-auto">
+      <table className="w-full border-collapse border-b-2" {...props} />
     </div>
   ),
-  th: ({
-    children,
-    ...props
-  }: React.ThHTMLAttributes<HTMLTableCellElement>) => (
-    <th
-      className="border border-border bg-primary/10 px-4 py-2 text-left font-semibold text-foreground"
-      {...props}
-    >
-      {children}
-    </th>
+  th: (props: React.ThHTMLAttributes<HTMLTableCellElement>) => (
+    <th className="border-b-2 py-2 pr-6 text-left font-bold" {...props} />
   ),
-  td: ({
-    children,
-    ...props
-  }: React.TdHTMLAttributes<HTMLTableCellElement>) => (
-    <td
-      className="border border-border px-4 py-2 text-foreground"
-      {...props}
-    >
-      {children}
-    </td>
+  td: (props: React.TdHTMLAttributes<HTMLTableCellElement>) => (
+    <td className="border-t border-line py-2 pr-6 align-top" {...props} />
   ),
   YouTubeEmbed,
   Callout,
-  strong: ({ children, ...props }: React.HTMLAttributes<HTMLElement>) => (
-    <strong className="font-bold text-foreground" {...props}>
-      {children}
-    </strong>
-  ),
-  em: ({ children, ...props }: React.HTMLAttributes<HTMLElement>) => (
-    <em className="italic text-foreground" {...props}>
-      {children}
-    </em>
-  ),
 };

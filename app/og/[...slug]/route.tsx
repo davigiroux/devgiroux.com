@@ -1,258 +1,129 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
-import { getPostBySlug } from '@/lib/posts';
 import { siteConfig } from '@/lib/config';
+import { defaultLocale, isValidLocale } from '@/lib/i18n';
+import { getPostBySlug } from '@/lib/posts';
 
-// Use Node.js runtime since we need fs access for posts
+// Use Node.js runtime since we need fs access for posts and fonts
 export const runtime = 'nodejs';
 
+const width = 1200;
+const height = 630;
+
+/** One half of the card: a window onto the full-width layout, in that half's colours. */
+function Half({ side, children }: { side: 'left' | 'right'; children: React.ReactNode }) {
+  const isLeft = side === 'left';
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 0,
+        left: isLeft ? 0 : width / 2,
+        width: width / 2,
+        height,
+        display: 'flex',
+        overflow: 'hidden',
+        backgroundColor: isLeft ? '#fff' : '#000',
+        color: isLeft ? '#000' : '#fff',
+      }}
+    >
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: isLeft ? 0 : -width / 2,
+          width,
+          height,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function PostCard({ title }: { title: string }) {
+  return (
+    <div
+      style={{
+        width,
+        height,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        padding: '56px 70px 44px',
+      }}
+    >
+      <div
+        style={{
+          flex: 1,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          textAlign: 'center',
+          fontFamily: 'Archivo',
+          fontSize: title.length > 60 ? 74 : 88,
+          lineHeight: 1.06,
+          letterSpacing: -2.5,
+        }}
+      >
+        {title}
+      </div>
+      <div style={{ display: 'flex', fontSize: 30 }}>{siteConfig.name}</div>
+    </div>
+  );
+}
+
+function SiteCard() {
+  return (
+    <div style={{ display: 'flex', fontFamily: 'Archivo', fontSize: 188, letterSpacing: -8.5 }}>
+      {siteConfig.name}
+    </div>
+  );
+}
+
+/**
+ * /og/<locale>              the site's card
+ * /og/<locale>/blog/<slug>  a post's card
+ * /og/blog/<slug>           the same, for links shared before cards had a locale
+ */
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ slug: string[] }> }
 ) {
   const { slug } = await params;
-  const slugPath = slug?.join('/') || '';
+  const locale = isValidLocale(slug[0]) ? slug[0] : defaultLocale;
+  const [section, postSlug] = isValidLocale(slug[0]) ? slug.slice(1) : slug;
 
-  // Default OG image for homepage
-  if (!slugPath || slugPath === '') {
-    return new ImageResponse(
-      (
-        <div
-          style={{
-            height: '100%',
-            width: '100%',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            backgroundColor: '#0a0a0f',
-            backgroundImage:
-              'radial-gradient(circle at 25% 25%, rgba(6, 182, 212, 0.15) 0%, transparent 50%), radial-gradient(circle at 75% 75%, rgba(6, 182, 212, 0.1) 0%, transparent 50%)',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <h1
-              style={{
-                fontSize: 80,
-                fontWeight: 700,
-                background: 'linear-gradient(135deg, #06b6d4 0%, #22d3ee 100%)',
-                backgroundClip: 'text',
-                color: 'transparent',
-                marginBottom: 20,
-              }}
-            >
-              {siteConfig.name}
-            </h1>
-            <p
-              style={{
-                fontSize: 32,
-                color: '#a1a1aa',
-                textAlign: 'center',
-                maxWidth: 800,
-              }}
-            >
-              {siteConfig.description}
-            </p>
-          </div>
-        </div>
-      ),
-      {
-        width: 1200,
-        height: 630,
-      }
-    );
-  }
+  const post = section === 'blog' && postSlug ? getPostBySlug(postSlug, locale) : null;
+  const card = post ? <PostCard title={post.frontmatter.title} /> : <SiteCard />;
 
-  // Blog post OG image
-  if (slugPath.startsWith('blog/')) {
-    const postSlug = slugPath.replace('blog/', '');
-    const post = getPostBySlug(postSlug);
+  const fonts = join(process.cwd(), 'assets/fonts');
+  const [extraBold, medium] = await Promise.all([
+    readFile(join(fonts, 'Archivo-ExtraBold.ttf')),
+    readFile(join(fonts, 'Archivo-Medium.ttf')),
+  ]);
 
-    if (!post) {
-      return new ImageResponse(
-        (
-          <div
-            style={{
-              height: '100%',
-              width: '100%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              backgroundColor: '#0a0a0f',
-              fontSize: 48,
-              color: '#fafafa',
-            }}
-          >
-            Post not found
-          </div>
-        ),
-        {
-          width: 1200,
-          height: 630,
-        }
-      );
-    }
-
-    const { frontmatter } = post;
-
-    return new ImageResponse(
-      (
-        <div
-          style={{
-            height: '100%',
-            width: '100%',
-            display: 'flex',
-            flexDirection: 'column',
-            backgroundColor: '#0a0a0f',
-            backgroundImage:
-              'radial-gradient(circle at 25% 25%, rgba(6, 182, 212, 0.15) 0%, transparent 50%), radial-gradient(circle at 75% 75%, rgba(6, 182, 212, 0.1) 0%, transparent 50%)',
-            padding: 60,
-          }}
-        >
-          {/* Tags */}
-          <div
-            style={{
-              display: 'flex',
-              gap: 12,
-              marginBottom: 24,
-            }}
-          >
-            {frontmatter.tags.slice(0, 3).map((tag) => (
-              <span
-                key={tag}
-                style={{
-                  backgroundColor: 'rgba(6, 182, 212, 0.2)',
-                  color: '#22d3ee',
-                  padding: '8px 16px',
-                  borderRadius: 20,
-                  fontSize: 20,
-                  border: '1px solid rgba(6, 182, 212, 0.3)',
-                }}
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-
-          {/* Title */}
-          <h1
-            style={{
-              fontSize: 64,
-              fontWeight: 700,
-              color: '#fafafa',
-              lineHeight: 1.2,
-              marginBottom: 24,
-              maxWidth: 1000,
-            }}
-          >
-            {frontmatter.title}
-          </h1>
-
-          {/* Description */}
-          <p
-            style={{
-              fontSize: 28,
-              color: '#a1a1aa',
-              lineHeight: 1.4,
-              maxWidth: 900,
-              marginBottom: 'auto',
-            }}
-          >
-            {frontmatter.description}
-          </p>
-
-          {/* Footer */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              width: '100%',
-              marginTop: 40,
-            }}
-          >
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 16,
-              }}
-            >
-              <div
-                style={{
-                  width: 48,
-                  height: 48,
-                  borderRadius: 24,
-                  backgroundColor: '#06b6d4',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#fafafa',
-                  fontSize: 24,
-                  fontWeight: 700,
-                }}
-              >
-                {siteConfig.author.name.charAt(0)}
-              </div>
-              <span style={{ color: '#d4d4d8', fontSize: 24 }}>
-                {siteConfig.author.name}
-              </span>
-            </div>
-
-            <span style={{ color: '#71717a', fontSize: 22 }}>
-              {new Date(frontmatter.date).toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-              })}
-            </span>
-          </div>
-        </div>
-      ),
-      {
-        width: 1200,
-        height: 630,
-      }
-    );
-  }
-
-  // Fallback
   return new ImageResponse(
     (
-      <div
-        style={{
-          height: '100%',
-          width: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: '#0a0a0f',
-          backgroundImage:
-            'radial-gradient(circle at 25% 25%, rgba(6, 182, 212, 0.15) 0%, transparent 50%)',
-        }}
-      >
-        <h1
-          style={{
-            fontSize: 64,
-            fontWeight: 700,
-            background: 'linear-gradient(135deg, #06b6d4 0%, #22d3ee 100%)',
-            backgroundClip: 'text',
-            color: 'transparent',
-          }}
-        >
-          {siteConfig.name}
-        </h1>
+      <div style={{ width, height, display: 'flex', fontFamily: 'Archivo Medium' }}>
+        <Half side="left">{card}</Half>
+        <Half side="right">{card}</Half>
       </div>
     ),
     {
-      width: 1200,
-      height: 630,
+      width,
+      height,
+      fonts: [
+        { name: 'Archivo', data: extraBold },
+        { name: 'Archivo Medium', data: medium },
+      ],
     }
   );
 }

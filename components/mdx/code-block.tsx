@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Button } from "@/components/ui/button";
 import { Check, Copy } from "lucide-react";
 
 interface CodeBlockProps {
@@ -30,21 +29,16 @@ export function CodeBlock({ children, ...props }: CodeBlockProps & React.HTMLAtt
   };
 
   return (
-    <div className="relative group my-6">
-      <Button
-        size="sm"
-        variant="ghost"
+    <div className="group relative">
+      <button
+        type="button"
         onClick={handleCopy}
-        className="absolute right-2 top-2 opacity-0 group-hover:opacity-100 transition-opacity z-10 h-8 w-8 p-0 text-zinc-400 hover:text-white hover:bg-zinc-700"
+        className="absolute top-2 right-2 z-10 flex size-10 items-center justify-center bg-black text-white opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
         aria-label="Copy code"
       >
-        {copied ? <Check className="h-4 w-4 text-green-400" /> : <Copy className="h-4 w-4" />}
-      </Button>
-      <pre
-        ref={preRef}
-        className="overflow-x-auto rounded-lg border border-border bg-code p-4 text-sm"
-        {...props}
-      >
+        {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+      </button>
+      <pre ref={preRef} {...props}>
         {children}
       </pre>
     </div>

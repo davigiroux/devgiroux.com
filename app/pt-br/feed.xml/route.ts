@@ -1,6 +1,7 @@
 import { Feed } from 'feed';
 import { getAllPosts, getPostBySlug } from '@/lib/posts';
 import { siteConfig } from '@/lib/config';
+import messages from '@/locales/pt-BR.json';
 
 export async function GET() {
   // Portuguese feed - only posts that have Portuguese content (not fallbacks)
@@ -8,11 +9,11 @@ export async function GET() {
 
   const feed = new Feed({
     title: siteConfig.name,
-    description: siteConfig.description,
+    description: messages.meta.description,
     id: `${siteConfig.url}/pt-br`,
     link: `${siteConfig.url}/pt-br`,
     language: 'pt-BR',
-    image: `${siteConfig.url}/logo.png`,
+    image: `${siteConfig.url}/apple-icon.png`,
     favicon: `${siteConfig.url}/favicon.ico`,
     copyright: `Todos os direitos reservados ${new Date().getFullYear()}, ${siteConfig.author.name}`,
     updated: posts[0] ? new Date(posts[0].frontmatter.date) : new Date(),
