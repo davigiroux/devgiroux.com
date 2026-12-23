@@ -12,7 +12,7 @@ const textStyles: Record<Length, string> = {
   short:
     'max-w-[11em] text-[clamp(46px,7.6vw,128px)] leading-[1.06] font-semibold tracking-[-0.04em]',
   medium:
-    'max-w-[22em] text-[27px] leading-[1.42] sm:text-[clamp(27px,3.5vw,60px)] sm:leading-[1.62] font-semibold tracking-[-0.025em]',
+    'max-w-[22em] text-[27px] leading-[1.42] sm:text-[clamp(27px,3.5vw,60px)] sm:leading-[1.5] font-semibold tracking-[-0.025em]',
   long: 'gap-x-20 text-[18px] leading-[1.65] sm:text-[20px] sm:leading-[1.7] md:columns-2 [&>p]:mb-[1.3em] [&>p:first-child]:text-[26px] sm:[&>p:first-child]:text-[30px] [&>p:first-child]:leading-[1.25] [&>p:first-child]:font-semibold [&>p:first-child]:tracking-[-0.02em]',
 };
 
@@ -50,11 +50,14 @@ export function Intro() {
         </div>
       </div>
       <div aria-live="polite" className={textStyles[length]}>
-        {/* The marker shows what this version adds to the shorter one */}
         {t.rich(`bio.${length}`, {
           p: (chunks) => <p>{chunks}</p>,
-          n: (chunks) => <mark className="marker-added">{chunks}</mark>,
-          k: (chunks) => <span className="marker-key">{chunks}</span>,
+          // A single word stays whole: "X-Team" would otherwise break at its hyphen
+          k: (chunks) => (
+            <mark className={`marker ${String(chunks).includes(' ') ? '' : 'whitespace-nowrap'}`}>
+              {chunks}
+            </mark>
+          ),
         })}
       </div>
     </>

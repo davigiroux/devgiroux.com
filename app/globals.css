@@ -52,32 +52,13 @@
     line-height: 1.08;
   }
 
-  /* A black marker pen: the words that matter, white on black.
-     In the bio, wide screens mark everything a longer version adds. On a phone
-     that would be a wall of black, so only the key words in it are marked. */
-  .marker,
-  .marker-added,
-  .marker-key {
+  /* A black marker pen: the words that matter, white on black. */
+  .marker {
     background: #000;
     color: #fff;
     padding: 0.02em 0.12em 0.06em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
-  }
-
-  .marker-added {
-    @variant max-sm {
-      background: none;
-      color: inherit;
-      padding: 0;
-    }
-  }
-
-  .marker-key {
-    @variant sm {
-      background: none;
-      padding: 0;
-    }
   }
 }
 
