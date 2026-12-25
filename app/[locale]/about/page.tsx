@@ -4,6 +4,7 @@ import portrait from '@/public/images/davi-giroux.jpg';
 import { companyTags } from '@/components/company-links';
 import { PageTitle } from '@/components/layout/page-title';
 import { WorkList } from '@/components/work-list';
+import { Link } from '@/lib/navigation';
 
 interface AboutPageProps {
   params: Promise<{ locale: string }>;
@@ -32,6 +33,11 @@ export default async function AboutPage({ params }: AboutPageProps) {
           {t.rich('body', {
             ...companyTags,
             p: (chunks) => <p>{chunks}</p>,
+            projects: (chunks) => (
+              <Link href="/projects" className="underline decoration-2 hover:no-underline">
+                {chunks}
+              </Link>
+            ),
           })}
         </div>
         <Image
